@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Our Digital Date — Velvet & Rose</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Romantic Serif) + Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. ROOT PALETTE & BASE STYLES
+       ========================================================================= */
+    :root {
+      --velvet-deep: #160206;
+      --crimson-base: #3c0612;
+      --ruby-mid: #7a1028;
+      --rose-glow: #ff5277;
+      --rose-gold: #ffd4b8;
+      --blush-soft: #ffc2cf;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--velvet-deep);
+      color: #fff6f8;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    input, textarea, [contenteditable="true"] {
+      user-select: text;
+    }
+
+    .font-romantic {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* =========================================================================
+       2. LIQUID GLASS (GLASSMORPHISM) DESIGN SYSTEM
+       ========================================================================= */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 165, 185, 0.16) 0%,
+        rgba(122, 16, 40, 0.34) 48%,
+        rgba(38, 4, 12, 0.56) 100%
+      );
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 200, 214, 0.18);
+      border-top: 1px solid rgba(255, 232, 238, 0.36);
+      border-left: 1px solid rgba(255, 220, 228, 0.26);
+      box-shadow:
+        0 20px 48px rgba(10, 1, 4, 0.56),
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        inset 0 -12px 28px rgba(170, 22, 54, 0.22);
+      border-radius: 26px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
+    }
+
+    .liquid-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 230, 236, 0.09) 45%,
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .liquid-pill {
+      background: linear-gradient(135deg, rgba(255, 145, 170, 0.20), rgba(98, 12, 32, 0.48));
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 210, 222, 0.22);
+      border-top-color: rgba(255, 240, 244, 0.38);
+      box-shadow: 0 8px 24px rgba(12, 1, 4, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      border-radius: 9999px;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-pill:hover {
+      background: linear-gradient(135deg, rgba(255, 120, 150, 0.34), rgba(145, 20, 48, 0.62));
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 82, 119, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+
+    .liquid-pill.active {
+      background: linear-gradient(135deg, #ff5277 0%, #b31237 100%);
+      border-color: rgba(255, 225, 232, 0.6);
+      box-shadow: 0 8px 26px rgba(255, 82, 119, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.48);
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #ff5c80 0%, #c8143c 55%, #8a0c28 100%);
+      border: 1px solid rgba(255, 220, 228, 0.44);
+      box-shadow: 0 10px 28px rgba(200, 20, 60, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.42);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 36px rgba(255, 82, 119, 0.62), inset 0 1px 3px rgba(255, 255, 255, 0.56);
+    }
+
+    .btn-rose:active {
+      transform: scale(0.96);
+    }
+
+    /* Subtle warm rose cursor/touch glow */
+    #cursor-glow {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 92, 128, 0.16) 0%, rgba(255, 190, 170, 0.05) 45%, transparent 72%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Warm Heartbeat Edge Vignette */
+    #heartbeat-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0;
+      box-shadow: inset 0 0 140px rgba(255, 65, 108, 0.72);
+      transition: opacity 0.35s ease;
+    }
+
+    /* =========================================================================
+       3. ANIMATIONS & TABLE SURFACES
+       ========================================================================= */
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.16); }
+      60% { transform: scale(1.05); }
+      80% { transform: scale(1.12); }
+    }
+    .animate-heart { animation: pulseHeart 1.6s ease-in-out infinite; }
+
+    @keyframes steamCurl {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      25% { opacity: 0.72; }
+      75% { opacity: 0.35; }
+      100% { transform: translateY(-38px) scaleX(1.35); opacity: 0; }
+    }
+    .steam-1 { animation: steamCurl 2.6s ease-in-out infinite; }
+    .steam-2 { animation: steamCurl 2.6s ease-in-out 0.85s infinite; }
+    .steam-3 { animation: steamCurl 2.6s ease-in-out 1.7s infinite; }
+
+    @keyframes candleFlicker {
+      0%, 100% { transform: scale(1) rotate(-1.5deg); opacity: 0.95; }
+      35% { transform: scale(1.07, 0.94) rotate(2deg); opacity: 1; }
+      70% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 0.9; }
+    }
+    .flame-anim {
+      transform-origin: bottom center;
+      animation: candleFlicker 0.85s ease-in-out infinite;
+    }
+
+    @keyframes clinkLeft {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      45% { transform: translate(36px, -14px) rotate(13deg); }
+      62% { transform: translate(28px, -10px) rotate(8deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    @keyframes clinkRight {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      45% { transform: translate(-36px, -14px) rotate(-13deg); }
+      62% { transform: translate(-28px, -10px) rotate(-8deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    .clink-left { animation: clinkLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .clink-right { animation: clinkRight 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes wineSwirl {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(8deg); }
+      75% { transform: rotate(-8deg); }
+    }
+    .swirl-anim { animation: wineSwirl 0.65s ease-in-out 2; }
+
+    @keyframes floatWhisper {
+      0% { transform: translate(-50%, 10px) scale(0.86); opacity: 0; }
+      14% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+      82% { opacity: 0.96; transform: translate(-50%, -115px) scale(1.03); }
+      100% { opacity: 0; transform: translate(-50%, -160px) scale(0.94); }
+    }
+    .floating-whisper {
+      animation: floatWhisper 4.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes heartbeatRipple {
+      0% { transform: translate(-50%, -50%) scale(0.12); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(3.8); opacity: 0; }
+    }
+    .hb-ring {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 92, 128, 0.8);
+      box-shadow: 0 0 48px rgba(255, 82, 119, 0.55), inset 0 0 36px rgba(255, 82, 119, 0.35);
+      pointer-events: none;
+      z-index: 46;
+      animation: heartbeatRipple 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes popcornToss {
+      0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
+    .popcorn-fly { animation: popcornToss 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Feed Each Other Animations */
+    @keyframes feedArc {
+      0% { transform: translate(0, 0) scale(0.8) rotate(-12deg); opacity: 0.95; }
+      45% { transform: translate(calc(var(--fx) * 0.5), calc(var(--fy) * 0.5 - 75px)) scale(1.35) rotate(8deg); opacity: 1; }
+      100% { transform: translate(var(--fx), var(--fy)) scale(1.1) rotate(0deg); opacity: 0; }
+    }
+    .feed-arc-fly {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      animation: feedArc 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 0 18px rgba(255, 110, 145, 0.85));
+    }
+
+    @keyframes treatWobble {
+      0%, 100% { transform: rotate(-7deg) scale(1); }
+      50% { transform: rotate(7deg) scale(1.12); }
+    }
+    .animate-wobble { animation: treatWobble 1.4s ease-in-out infinite; }
+
+    .treat-chip {
+      background: linear-gradient(135deg, rgba(255, 175, 195, 0.22), rgba(110, 14, 36, 0.52));
+      border: 1px solid rgba(255, 215, 225, 0.28);
+      border-radius: 18px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .treat-chip:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 82, 119, 0.38);
+      border-color: rgba(255, 225, 232, 0.55);
+    }
+
+    /* Circular Marble / Rose-Oak Table */
+    .cafe-table {
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 220, 228, 0.30), rgba(126, 20, 44, 0.56) 52%, rgba(42, 6, 15, 0.88) 100%);
+      box-shadow:
+        0 32px 72px rgba(10, 1, 4, 0.78),
+        0 0 55px rgba(255, 140, 120, 0.20),
+        inset 0 2px 5px rgba(255, 240, 244, 0.42),
+        inset 0 -18px 36px rgba(22, 2, 6, 0.62);
+      border: 1.5px solid rgba(255, 212, 224, 0.34);
+    }
+
+    /* Velvet & Linen Candlelight Table */
+    .dinner-table {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 195, 120, 0.24), rgba(92, 12, 30, 0.78) 54%, rgba(30, 3, 10, 0.94) 100%);
+      border: 2px solid rgba(255, 212, 184, 0.34);
+    }
+
+    /* Checkered Picnic Blanket */
+    .picnic-blanket {
+      background-color: #7c1028;
+      background-image:
+        linear-gradient(90deg, rgba(255, 232, 236, 0.18) 50%, transparent 50%),
+        linear-gradient(rgba(255, 232, 236, 0.18) 50%, transparent 50%);
+      background-size: 36px 36px;
+      box-shadow: 0 28px 64px rgba(10, 1, 4, 0.74), inset 0 2px 4px rgba(255, 255, 255, 0.32);
+      border: 2px solid rgba(255, 212, 220, 0.34);
+    }
+
+    /* 3D Flip Card */
+    .perspective-1000 { perspective: 1000px; }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .card-inner.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back { transform: rotateY(180deg); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(22, 2, 6, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 92, 128, 0.45); border-radius: 999px; }
+  </style>
+</head>
+<body class="selection:bg-rose-500/40 selection:text-white">
+
+  <!-- =========================================================================
+       LAYER 0: FULLSCREEN ANIMATED LOCATION + FLOATING HEARTS CANVAS
+       ========================================================================= -->
+  <canvas id="ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Subtle Warm Rose Cursor / Touch Glow -->
+  <div id="cursor-glow" class="opacity-0"></div>
+
+  <!-- Hold-Hands Heartbeat Edge Vignette -->
+  <div id="heartbeat-vignette"></div>
+
+  <!-- Floating Whispers, Gestures & Popcorn Layer -->
+  <div id="floating-layer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- Drag-to-Feed Partner Drop Target (Visible while dragging a treat) -->
+  <div id="feed-drop-zone" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 liquid-glass px-6 py-3 rounded-full border-2 border-dashed border-rose-300/80 shadow-[0_0_40px_rgba(255,82,119,0.6)] pointer-events-none transition-all">
+    <span class="text-sm font-romantic text-white flex items-center gap-2">
+      <span class="text-xl animate-bounce">🥄</span>
+      <span id="feed-drop-label">Drop here to feed My Love!</span>
+    </span>
+  </div>
+
+  <!-- Incoming Bite Reception Floating Card ('Take a Bite!') -->
+  <div id="incoming-bite-overlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm items-center justify-center p-4">
+    <div class="liquid-glass max-w-sm w-full p-6 text-center relative shadow-[0_0_65px_rgba(255,82,119,0.5)]">
+      <button onclick="dismissIncomingBite()" class="absolute top-3.5 right-3.5 liquid-pill w-7 h-7 flex items-center justify-center text-xs">✕</button>
+      <div class="inline-flex items-center gap-1.5 liquid-pill px-3 py-1 text-[11px] text-rose-100 mb-3">
+        <span>Say ahh!</span> <span id="incoming-utensil">🥄</span>
+      </div>
+      <div id="incoming-treat-emoji" class="text-6xl my-2 animate-wobble drop-shadow-[0_6px_18px_rgba(255,100,135,0.55)]">🍓</div>
+      <h3 id="incoming-bite-title" class="font-romantic text-xl sm:text-2xl text-white mt-2">My Love is feeding you!</h3>
+      <p id="incoming-bite-desc" class="text-xs sm:text-sm text-rose-100/85 mt-1 mb-5">A sweet Chocolate-Dipped Strawberry</p>
+      <div class="flex flex-col gap-2.5">
+        <button onclick="takeBite()" class="btn-rose w-full py-2.5 rounded-full text-sm font-semibold text-white">
+          Open Wide &amp; Take a Bite 😋
+        </button>
+        <button onclick="feedOneBack()" class="liquid-pill w-full py-2 text-xs font-medium text-rose-100">
+          Feed One Back 💕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sleek Toast Notification -->
+  <div id="toast-banner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-400">
+    <div class="liquid-pill px-5 py-2 text-xs sm:text-sm font-medium text-rose-50 flex items-center gap-2 shadow-2xl whitespace-nowrap">
+      <span id="toast-icon">❤️</span>
+      <span id="toast-text">Welcome to our digital date</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN APPLICATION SHELL
+       ========================================================================= -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- SLEEK TOP LIQUID GLASS BAR -->
+    <header class="w-full px-3 sm:px-6 pt-3 pb-2 max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 1. Couple Names Pill -->
+      <button onclick="openNamesModal()" class="liquid-pill px-3.5 py-2 flex items-center gap-2.5 text-left group">
+        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-rose-400 to-rose-700 flex items-center justify-center text-xs shadow-md animate-heart shrink-0">❤️</span>
+        <div class="leading-tight">
+          <div id="couple-names-display" class="font-romantic text-sm sm:text-base font-semibold text-white group-hover:text-rose-200 transition-colors">
+            Me &amp; My Love
+          </div>
+          <div id="sync-status-line" class="text-[10px] text-rose-200/80 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+            <span>On a Date Together</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- 2. Center Selectors: Date & Location -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <select id="date-select" aria-label="Choose Date" onchange="switchDate(this.value, true)"
+          class="liquid-pill px-3.5 py-2 text-xs sm:text-sm font-medium text-rose-50 bg-transparent outline-none cursor-pointer">
+          <option value="coffee" class="bg-[#28040d]">☕ Coffee Date</option>
+          <option value="dinner" class="bg-[#28040d]">🕯️ Candlelight Dinner</option>
+          <option value="stargazing" class="bg-[#28040d]">✨ Stargazing Night</option>
+          <option value="movie" class="bg-[#28040d]">🎬 Cozy Movie Night</option>
+          <option value="window" class="bg-[#28040d]">🌧️ Rainy Window</option>
+          <option value="dance" class="bg-[#28040d]">💃 Midnight Slow Dance</option>
+          <option value="picnic" class="bg-[#28040d]">🧺 Sunset Picnic</option>
+          <option value="fireworks" class="bg-[#28040d]">🎆 Heart Fireworks</option>
+        </select>
+
+        <select id="location-select" aria-label="Choose Location" onchange="switchLocation(this.value, true)"
+          class="liquid-pill px-3.5 py-2 text-xs sm:text-sm font-medium text-rose-50 bg-transparent outline-none cursor-pointer">
+          <option value="paris" class="bg-[#28040d]">🗼 Parisian Balcony</option>
+          <option value="rain" class="bg-[#28040d]">🌧️ Rainy Midnight Café</option>
+          <option value="santorini" class="bg-[#28040d]">🌅 Santorini Sunset</option>
+          <option value="kyoto" class="bg-[#28040d]">🌸 Kyoto Blossom Garden</option>
+          <option value="mountain" class="bg-[#28040d]">🏔️ Starlit Mountain Peak</option>
+          <option value="ocean" class="bg-[#28040d]">🌊 Moonlit Ocean Shore</option>
+          <option value="rooftop" class="bg-[#28040d]">🌃 Rooftop City Lights</option>
+          <option value="cabin" class="bg-[#28040d]">🔥 Cozy Fireplace Cabin</option>
+        </select>
+      </div>
+
+      <!-- 3. Right Actions: Live Together Sync & Snap Polaroid -->
+      <div class="flex items-center gap-2">
+        <button id="live-sync-btn" onclick="openSyncModal()" class="liquid-pill px-3.5 py-2 text-xs sm:text-sm font-medium text-rose-50 flex items-center gap-1.5">
+          <span>🔗</span>
+          <span id="live-sync-label" class="hidden sm:inline">Live Together</span>
+        </button>
+
+        <button onclick="openPolaroidModal()" class="liquid-pill px-3.5 py-2 text-xs sm:text-sm font-medium text-rose-50 flex items-center gap-1.5">
+          <span>📸</span>
+          <span class="hidden sm:inline">Polaroid</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =========================================================================
+         INTERACTIVE DATE STAGE (LOADS IMMEDIATELY INTO COFFEE DATE)
+         ========================================================================= -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 pt-2 pb-32 flex flex-col items-center justify-center">
+      <!-- Scene Title & Subtitle -->
+      <div class="text-center mb-3 sm:mb-4">
+        <h1 id="stage-title" class="font-romantic text-2xl sm:text-4xl font-semibold text-white drop-shadow-[0_4px_20px_rgba(255,82,119,0.4)]">
+          ☕ Coffee Date
+        </h1>
+        <p id="stage-subtitle" class="text-xs sm:text-sm text-rose-100/80 mt-1 max-w-xl mx-auto">
+          Clink your cups, take a sip, share a pastry, or write a sweet note on the napkin
+        </p>
+      </div>
+
+      <!-- Dynamic Date Scene Mount Point -->
+      <div id="scene-container" class="w-full flex flex-col items-center justify-center"></div>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       FLOATING BOTTOM "TOGETHER DOCK"
+       ========================================================================= -->
+  <div class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-2xl">
+    <!-- Global Feed Popover (Works on ANY date!) -->
+    <div id="feed-popover" class="hidden liquid-glass p-3.5 mb-2.5 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-rose-100">🍓 Feed Each Other</span>
+          <span id="bites-shared-badge" class="text-[10px] bg-rose-500/40 border border-rose-300/40 px-2 py-0.5 rounded-full text-white">0 Bites Shared</span>
+        </div>
+        <button onclick="toggleFeedPopover()" class="text-xs text-rose-200/70 hover:text-white px-1.5">✕</button>
+      </div>
+      <div id="global-treats-grid" class="grid grid-cols-5 gap-1.5"></div>
+      <div class="flex items-center justify-between pt-1 border-t border-rose-200/15 text-[11px] text-rose-200/80">
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input id="preview-bite-toggle" type="checkbox" checked onchange="state.previewPartnerBite = this.checked" class="accent-rose-400 rounded" />
+          <span>Preview Partner Bite (Solo Mode)</span>
+        </label>
+        <button onclick="refillAllTreats()" class="text-rose-200 hover:text-white underline">Refill All</button>
+      </div>
+    </div>
+
+    <!-- Affection Popover (Hidden by default) -->
+    <div id="affection-popover" class="hidden liquid-glass p-3.5 mb-2.5 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-medium text-rose-200">Send Affection Across the Distance</span>
+        <button onclick="toggleAffectionPopover()" class="text-xs text-rose-200/70 hover:text-white px-1.5">✕</button>
+      </div>
+      <div class="flex items-center justify-around gap-2">
+        <button onclick="sendAffection('💋', 'Sent you a sweet kiss')" class="liquid-pill flex-1 py-2 text-sm flex items-center justify-center gap-1.5">💋 <span class="hidden sm:inline text-xs">Kiss</span></button>
+        <button onclick="sendAffection('🫂', 'Wrapped you in a warm hug')" class="liquid-pill flex-1 py-2 text-sm flex items-center justify-center gap-1.5">🫂 <span class="hidden sm:inline text-xs">Hug</span></button>
+        <button onclick="sendAffection('🌹', 'Gave you a fresh red rose')" class="liquid-pill flex-1 py-2 text-sm flex items-center justify-center gap-1.5">🌹 <span class="hidden sm:inline text-xs">Rose</span></button>
+      </div>
+      <form onsubmit="sendWhisper(event)" class="flex items-center gap-2">
+        <input id="whisper-input" type="text" maxlength="90" placeholder="Type a custom love whisper..."
+          class="flex-1 bg-black/30 border border-rose-200/25 focus:border-rose-300/70 rounded-full px-3.5 py-1.5 text-xs sm:text-sm text-white placeholder-rose-200/50 outline-none" />
+        <button type="submit" class="btn-rose px-4 py-1.5 rounded-full text-xs font-semibold text-white shrink-0">Whisper ✨</button>
+      </form>
+    </div>
+
+    <!-- Main Dock Bar -->
+    <div class="liquid-glass px-3 py-2 sm:px-5 sm:py-2.5 rounded-full flex items-center justify-between gap-1.5 sm:gap-2">
+      <!-- Press & Hold: Hold Hands -->
+      <button id="hold-hands-btn"
+        onmousedown="startHoldHands()" onmouseup="stopHoldHands()" onmouseleave="stopHoldHands()"
+        ontouchstart="startHoldHands(event)" ontouchend="stopHoldHands()" ontouchcancel="stopHoldHands()"
+        class="btn-rose px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5 select-none">
+        <span class="animate-heart">❤️</span>
+        <span>Hold Hands</span>
+      </button>
+
+      <!-- Global Feed Button -->
+      <button onclick="toggleFeedPopover()" class="liquid-pill px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-medium text-rose-50 flex items-center gap-1.5">
+        <span>🍓</span>
+        <span class="hidden sm:inline">Feed</span>
+      </button>
+
+      <!-- Send Affection Popover Toggle -->
+      <button onclick="toggleAffectionPopover()" class="liquid-pill px-3.5 py-2 text-xs sm:text-sm font-medium text-rose-50 flex items-center gap-1.5">
+        <span>💌</span>
+        <span class="hidden sm:inline">Affection</span>
+      </button>
+
+      <!-- Conversation Deck -->
+      <button onclick="openCardsModal()" class="liquid-pill px-3.5 py-2 text-xs sm:text-sm font-medium text-rose-50 flex items-center gap-1.5">
+        <span>🃏</span>
+        <span class="hidden sm:inline">Deep Talk</span>
+      </button>
+
+      <!-- Soundscape Mixer -->
+      <button onclick="openSoundModal()" class="liquid-pill px-3.5 py-2 text-xs sm:text-sm font-medium text-rose-50 flex items-center gap-1.5">
+        <span id="dock-sound-icon">🎶</span>
+        <span class="hidden sm:inline">Ambience</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: COUPLE NAMES CUSTOMIZER
+       ========================================================================= -->
+  <div id="names-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md items-center justify-center p-4">
+    <div class="liquid-glass max-w-sm w-full p-6 relative">
+      <button onclick="closeModal('names-modal')" class="absolute top-4 right-4 liquid-pill w-8 h-8 flex items-center justify-center text-xs">✕</button>
+      <h3 class="font-romantic text-2xl text-white text-center mb-1">Our Names</h3>
+      <p class="text-xs text-rose-200/75 text-center mb-5">Personalize your private sanctuary</p>
+      <div class="space-y-3 mb-5">
+        <div>
+          <label class="text-xs text-rose-200 ml-2">Your Name</label>
+          <input id="input-name-1" type="text" maxlength="20" value="Me"
+            class="w-full mt-1 bg-black/30 border border-rose-200/25 focus:border-rose-300 rounded-full px-4 py-2 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label class="text-xs text-rose-200 ml-2">Partner's Name</label>
+          <input id="input-name-2" type="text" maxlength="20" value="My Love"
+            class="w-full mt-1 bg-black/30 border border-rose-200/25 focus:border-rose-300 rounded-full px-4 py-2 text-sm text-white outline-none" />
+        </div>
+      </div>
+      <button onclick="saveCoupleNames()" class="btn-rose w-full py-2.5 rounded-full text-sm font-semibold text-white">Save Names ❤️</button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: LIVE TOGETHER ROOM SYNC (FIREBASE FIRESTORE)
+       ========================================================================= -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md items-center justify-center p-4">
+    <div class="liquid-glass max-w-md w-full p-6 relative">
+      <button onclick="closeModal('sync-modal')" class="absolute top-4 right-4 liquid-pill w-8 h-8 flex items-center justify-center text-xs">✕</button>
+      <div class="text-center mb-5">
+        <span class="text-xs uppercase tracking-[0.2em] text-rose-300">Real-Time Couple Sync</span>
+        <h3 class="font-romantic text-2xl text-white mt-1">Live Together</h3>
+        <p class="text-xs text-rose-200/75 mt-1">Share a 4-character Room Code so both devices stay in sync</p>
+      </div>
+
+      <div id="sync-disconnected-ui" class="space-y-4">
+        <button onclick="createSyncRoom()" class="btn-rose w-full py-2.5 rounded-full text-sm font-semibold text-white">
+          ✨ Create New Room Code
+        </button>
+        <div class="flex items-center gap-2 text-xs text-rose-200/60">
+          <div class="h-px flex-1 bg-rose-200/20"></div><span>OR JOIN PARTNER</span><div class="h-px flex-1 bg-rose-200/20"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="room-code-input" type="text" maxlength="4" placeholder="4-CHAR CODE"
+            class="flex-1 uppercase tracking-[0.3em] text-center bg-black/30 border border-rose-200/30 rounded-full px-4 py-2 text-sm text-white outline-none" />
+          <button onclick="joinSyncRoom()" class="liquid-pill px-5 py-2 text-sm font-semibold text-white">Join</button>
+        </div>
+      </div>
+
+      <div id="sync-connected-ui" class="hidden text-center space-y-4">
+        <div class="liquid-glass p-4 rounded-2xl">
+          <div class="text-xs text-rose-200/80">Connected Room Code</div>
+          <div id="active-room-code" class="font-romantic text-4xl tracking-[0.25em] text-white mt-1">LOVE</div>
+        </div>
+        <p class="text-xs text-rose-100/80">Dates, locations, cup clinks, hand-holding, fireworks &amp; whispers are synced live!</p>
+        <button onclick="leaveSyncRoom()" class="liquid-pill px-5 py-2 text-xs text-rose-200">Disconnect Room</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: SNAP POLAROID KEEPSAKE GENERATOR
+       ========================================================================= -->
+  <div id="polaroid-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-md items-center justify-center p-4">
+    <div class="liquid-glass max-w-sm w-full p-5 relative flex flex-col items-center">
+      <button onclick="closeModal('polaroid-modal')" class="absolute top-4 right-4 liquid-pill w-8 h-8 flex items-center justify-center text-xs">✕</button>
+      <h3 class="font-romantic text-xl text-white mb-3">Polaroid Keepsake</h3>
+      <canvas id="polaroid-canvas" width="320" height="390" class="w-full max-w-[270px] rounded-lg shadow-2xl mb-3"></canvas>
+      <input id="polaroid-caption" type="text" maxlength="42" value="Forever my favorite date ❤️" oninput="renderPolaroidPreview()"
+        class="w-full bg-black/30 border border-rose-200/25 rounded-full px-3.5 py-1.5 text-xs text-white text-center outline-none mb-3" />
+      <button onclick="downloadPolaroid()" class="btn-rose w-full py-2.5 rounded-full text-sm font-semibold text-white">
+        ⬇️ Download Polaroid PNG
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: COUPLE CONVERSATION DECK (4 CATEGORIES, 32 PROMPTS)
+       ========================================================================= -->
+  <div id="cards-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md items-center justify-center p-4">
+    <div class="liquid-glass max-w-md w-full p-6 relative">
+      <button onclick="closeModal('cards-modal')" class="absolute top-4 right-4 liquid-pill w-8 h-8 flex items-center justify-center text-xs">✕</button>
+      <div class="text-center mb-3">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-rose-300">Conversation Deck</span>
+        <h3 class="font-romantic text-2xl text-white">Deep &amp; Sweet Prompts</h3>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="card-categories" class="flex flex-wrap justify-center gap-1.5 mb-4"></div>
+
+      <!-- 3D Flip Card -->
+      <div class="perspective-1000 w-full h-52 cursor-pointer mb-4" onclick="flipCard()">
+        <div id="card-inner" class="card-inner">
+          <div class="card-face liquid-glass flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-rose-500/25 to-rose-950/65">
+            <span class="text-4xl mb-2 animate-heart">💌</span>
+            <p class="font-romantic text-xl text-rose-50">Tap to Reveal Prompt</p>
+            <span class="text-xs text-rose-200/70 mt-1">Take turns answering from the heart</span>
+          </div>
+          <div class="card-face card-back liquid-glass flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-rose-600/35 to-rose-950/80">
+            <span id="card-cat-badge" class="text-[10px] uppercase tracking-widest text-rose-100 bg-rose-500/40 px-3 py-0.5 rounded-full mb-3">Deep Talks</span>
+            <p id="card-prompt-text" class="font-romantic text-lg sm:text-xl text-white leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span id="card-counter" class="text-xs text-rose-200/75">1 / 8</span>
+        <button onclick="nextCard()" class="btn-rose px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-white">Next Card ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 5: AMBIENT SOUNDSCAPE MIXER (100% WEB AUDIO API)
+       ========================================================================= -->
+  <div id="sound-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md items-center justify-center p-4">
+    <div class="liquid-glass max-w-md w-full p-6 relative">
+      <button onclick="closeModal('sound-modal')" class="absolute top-4 right-4 liquid-pill w-8 h-8 flex items-center justify-center text-xs">✕</button>
+      <div class="text-center mb-5">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-rose-300">Synthesized Soundscape</span>
+        <h3 class="font-romantic text-2xl text-white">Ambience Mixer</h3>
+      </div>
+
+      <div class="space-y-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="text-xl w-7">🌧️</span>
+          <span class="text-xs font-medium text-rose-100 w-24">Soft Rain</span>
+          <input type="range" min="0" max="1" step="0.02" value="0" oninput="setAmbientChannel('rain', this.value)" class="flex-1 accent-rose-400 cursor-pointer" />
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xl w-7">🔥</span>
+          <span class="text-xs font-medium text-rose-100 w-24">Fireplace</span>
+          <input type="range" min="0" max="1" step="0.02" value="0" oninput="setAmbientChannel('fire', this.value)" class="flex-1 accent-rose-400 cursor-pointer" />
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xl w-7">🌊</span>
+          <span class="text-xs font-medium text-rose-100 w-24">Ocean Waves</span>
+          <input type="range" min="0" max="1" step="0.02" value="0" oninput="setAmbientChannel('ocean', this.value)" class="flex-1 accent-rose-400 cursor-pointer" />
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xl w-7">🎹</span>
+          <span class="text-xs font-medium text-rose-100 w-24">Romantic Pad</span>
+          <input type="range" min="0" max="1" step="0.02" value="0" oninput="setAmbientChannel('piano', this.value)" class="flex-1 accent-rose-400 cursor-pointer" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-rose-200/15">
+        <span class="text-xs text-rose-200/80">Master Audio &amp; UI Chimes</span>
+        <button id="master-mute-btn" onclick="toggleMasterMute()" class="liquid-pill px-4 py-1.5 text-xs font-semibold text-white">🔊 Sound On</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT (MODULE FOR OPTIONAL FIREBASE LIVE SYNC)
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+       1. STATE & CONSTANTS
+       ========================================================================= */
+    const state = {
+      name1: 'Me',
+      name2: 'My Love',
+      date: 'coffee',
+      location: 'paris',
+      // Coffee Date
+      leftDrink: 'Heart Latte',
+      rightDrink: 'Rose Matcha',
+      leftLevel: 100,
+      rightLevel: 100,
+      pastryIndex: 0,
+      napkinNote: 'You are my favorite part of every day ❤️',
+      // Candlelight Dinner
+      wineType: 'Red Wine',
+      wineLevel: 100,
+      dishIndex: 0,
+      // Stargazing
+      constellationName: 'Our Forever Star',
+      // Movie Night
+      movieMood: 'Starry Romance',
+      youtubeId: '',
+      cuddleDim: false,
+      // Cards
+      cardCategory: 'Deep Talks',
+      cardIdx: 0,
+      cardFlipped: false,
+      // Feed Each Other
+      bitesShared: 0,
+      previewPartnerBite: true,
+      pendingIncomingTreat: null,
+      // Firebase Sync
+      roomCode: null,
+      clientId: Math.random().toString(36).slice(2, 10)
+    };
+
+    const SCENE_TREATS = {
+      coffee: [
+        { id: 'croissant', name: 'Croissant Bite', emoji: '🥐', utensil: '🤏', count: 4, max: 4 },
+        { id: 'macaron', name: 'Rose Macaron', emoji: '🧁', utensil: '🤏', count: 4, max: 4 },
+        { id: 'tiramisu', name: 'Tiramisu Spoonful', emoji: '🍰', utensil: '🥄', count: 4, max: 4 },
+        { id: 'darkchoc', name: 'Dark Chocolate', emoji: '🍫', utensil: '🤏', count: 4, max: 4 },
+        { id: 'lattesip', name: 'Warm Latte Sip', emoji: '☕', utensil: '🥤', count: 4, max: 4 }
+      ],
+      dinner: [
+        { id: 'pasta', name: 'Twirled Pasta', emoji: '🍝', utensil: '🍴', count: 4, max: 4 },
+        { id: 'chocstraw', name: 'Choc Strawberry', emoji: '🍓', utensil: '🤏', count: 4, max: 4 },
+        { id: 'brulee', name: 'Crème Brûlée', emoji: '🍮', utensil: '🥄', count: 4, max: 4 },
+        { id: 'lavacake', name: 'Molten Lava Cake', emoji: '🍫', utensil: '🍴', count: 4, max: 4 },
+        { id: 'winesip', name: 'Red Wine Sip', emoji: '🍷', utensil: '🥂', count: 4, max: 4 }
+      ],
+      movie: [
+        { id: 'popcorn', name: 'Buttered Popcorn', emoji: '🍿', utensil: '🤏', count: 6, max: 6 },
+        { id: 'nacho', name: 'Cheesy Nacho', emoji: '🧀', utensil: '🤏', count: 4, max: 4 },
+        { id: 'mchoc', name: 'Dark Chocolate', emoji: '🍫', utensil: '🤏', count: 4, max: 4 },
+        { id: 'icecream', name: 'Ice Cream Spoon', emoji: '🍨', utensil: '🥄', count: 4, max: 4 }
+      ],
+      picnic: [
+        { id: 'pstraw', name: 'Fresh Strawberry', emoji: '🍓', utensil: '🤏', count: 5, max: 5 },
+        { id: 'grapes', name: 'Cheese & Grapes', emoji: '🍇', utensil: '🍴', count: 4, max: 4 },
+        { id: 'sandwich', name: 'Mini Sandwich', emoji: '🥪', utensil: '🤏', count: 4, max: 4 },
+        { id: 'cupcake', name: 'Velvet Cupcake', emoji: '🧁', utensil: '🥄', count: 4, max: 4 },
+        { id: 'lemonade', name: 'Berry Lemonade', emoji: '🍹', utensil: '🥤', count: 4, max: 4 }
+      ]
+    };
+
+    const GLOBAL_TREATS = [
+      { id: 'g_straw', name: 'Choc Strawberry', emoji: '🍓', utensil: '🤏' },
+      { id: 'g_choc', name: 'Dark Chocolate', emoji: '🍫', utensil: '🤏' },
+      { id: 'g_mac', name: 'Rose Macaron', emoji: '🧁', utensil: '🤏' },
+      { id: 'g_cake', name: 'Velvet Cake Bite', emoji: '🍰', utensil: '🍴' },
+      { id: 'g_marsh', name: 'Warm Marshmallow', emoji: '☁️', utensil: '🥄' }
+    ];
+
+    const YUMMY_REACTIONS = [
+      'Mmm, delicious! 🥰',
+      'Best bite ever! 💕',
+      'So sweet, just like you! ✨',
+      'Yummm, feed me one more! 😋'
+    ];
+
+    const DATE_META = {
+      coffee: { title: '☕ Coffee Date', sub: 'Clink cups, take a sip, customize drinks, share a pastry, or write a napkin love note' },
+      dinner: { title: '🕯️ Candlelight Dinner', sub: 'Cheers with crystal glasses, swirl wine, switch gourmet dishes, and share a bite' },
+      stargazing: { title: '✨ Stargazing Night', sub: 'Click stars to connect your custom constellation & launch shooting stars with a wish' },
+      movie: { title: '🎬 Cozy Movie Night', sub: 'Enjoy Ambilight cinema moods, paste a YouTube video, dim the lights, and toss popcorn' },
+      window: { title: '🌧️ Rainy Window', sub: 'Drag your finger or mouse across the misty glass to draw hearts, initials, or notes' },
+      dance: { title: '💃 Midnight Slow Dance', sub: 'Press & hold anywhere on the floor to spin faster in rose-gold stardust' },
+      picnic: { title: '🧺 Sunset Picnic', sub: 'Tap the picnic treats & vintage radio on the blanket for sweet romantic surprises' },
+      fireworks: { title: '🎆 Heart Fireworks Night', sub: 'Tap or click anywhere in the velvet sky to launch crimson & heart-shaped fireworks' }
+    };
+
+    const LOCATION_NAMES = {
+      paris: 'Parisian Balcony',
+      rain: 'Rainy Midnight Café',
+      santorini: 'Santorini Sunset',
+      kyoto: 'Kyoto Blossom Garden',
+      mountain: 'Starlit Mountain Peak',
+      ocean: 'Moonlit Ocean Shore',
+      rooftop: 'Rooftop City Lights',
+      cabin: 'Cozy Fireplace Cabin'
+    };
+
+    const CONVERSATION_DECK = {
+      'Deep Talks': [
+        "What's a quiet moment with me that you secretly replay in your mind?",
+        "When do you feel most deeply understood and safe with me?",
+        "What is one thing I do that makes your heart feel instantly calm?",
+        "How have we grown together since the day we first met?",
+        "What's a promise you want us to always keep to each other?",
+        "What part of your soul do you feel only I truly see?",
+        "What's a memory of us that still gives you butterflies?",
+        "If you could bottle one feeling we've shared, which would it be?"
+      ],
+      'Flirty & Sweet': [
+        "What was the exact moment you knew you were falling for me?",
+        "What's your favorite way to be kissed when nobody is watching?",
+        "Which of my little habits do you secretly find irresistible?",
+        "Describe the exact feeling you get right before our lips meet.",
+        "What outfit or look of mine makes your heart skip a beat?",
+        "If I were right beside you this second, where would your hands be?",
+        "What's a compliment from me that makes you blush every time?",
+        "What's the sweetest thing you want to whisper in my ear tonight?"
+      ],
+      'Future Dreams': [
+        "Describe our dream cozy Sunday morning five years from now.",
+        "If we could teleport anywhere for a romantic weekend, where would we go?",
+        "What does our dream home feel like when we walk through the door?",
+        "What's one adventure on our bucket list you can't wait to do with me?",
+        "Picture us growing old together—what are we doing on a rainy evening?",
+        "If we opened a tiny café together, what would we name it?",
+        "What tradition do you want us to start and keep every year?",
+        "What's a dream you've never told anyone else that we can chase together?"
+      ],
+      'Playful Would-You-Rather': [
+        "Would you rather have a midnight picnic under stars or sunrise coffee in Paris?",
+        "Would you rather slow dance in the kitchen or in the warm summer rain?",
+        "Would you rather fall asleep during a movie marathon or stay up talking till 4 AM?",
+        "Would you rather receive handwritten love letters or surprise voice notes?",
+        "Would you rather share one giant dessert or steal bites from each other's plates?",
+        "Would you rather spend a snowy week in a cabin or a sunset week by the ocean?",
+        "Would you rather be serenaded terribly by me or have me cook a chaotic 3-course meal?",
+        "Would you rather hold hands everywhere we go or get forehead kisses every hour?"
+      ]
+    };
+
+    /* =========================================================================
+       2. FIREBASE LIVE TOGETHER SYNC (OPTIONAL & ZERO-FRICTION)
+       ========================================================================= */
+    let db = null, auth = null, currentUser = null, roomUnsub = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'digital-date-app';
+
+    async function initFirebaseIfAvailable() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        if (!cfg || !cfg.apiKey) return;
+        const fbApp = initializeApp(cfg);
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+      } catch (err) {
+        console.warn('Running in local mode (Firebase unavailable):', err.message);
+      }
+    }
+
+    async function broadcastEvent(type, payload = {}) {
+      if (!state.roomCode || !db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'date_rooms', state.roomCode);
+        await setDoc(ref, {
+          date: state.date,
+          location: state.location,
+          name1: state.name1,
+          name2: state.name2,
+          lastEvent: { type, payload, sender: state.clientId, ts: Date.now() }
+        }, { merge: true });
+      } catch (e) { /* silent fallback */ }
+    }
+
+    window.createSyncRoom = async () => {
+      const code = Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
+      await connectToRoom(code, true);
+    };
+
+    window.joinSyncRoom = async () => {
+      const input = document.getElementById('room-code-input');
+      const code = (input.value || '').trim().toUpperCase();
+      if (code.length !== 4) { showToast('🔗', 'Enter a 4-character Room Code'); return; }
+      await connectToRoom(code, false);
+    };
+
+    async function connectToRoom(code, isCreator) {
+      if (!db || !currentUser) {
+        state.roomCode = code;
+        updateSyncUI(true);
+        showToast('🔗', `Room ${code} active (local preview mode)`);
+        return;
+      }
+      try {
+        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'date_rooms', code);
+        if (isCreator) {
+          await setDoc(ref, {
+            date: state.date,
+            location: state.location,
+            name1: state.name1,
+            name2: state.name2,
+            lastEvent: { type: 'joined', sender: state.clientId, ts: Date.now() }
+          });
+        }
+        if (roomUnsub) roomUnsub();
+        let lastTs = Date.now();
+        roomUnsub = onSnapshot(ref, (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          if (data.lastEvent && data.lastEvent.sender !== state.clientId && data.lastEvent.ts > lastTs) {
+            lastTs = data.lastEvent.ts;
+            handleRemoteEvent(data);
+          }
+        }, (err) => console.warn('Sync listener error:', err));
+
+        state.roomCode = code;
+        updateSyncUI(true);
+        showToast('🔗', `Connected to Live Room ${code} ❤️`);
+      } catch (err) {
+        showToast('⚠️', 'Could not connect — continuing in local mode');
+      }
+    }
+
+    function handleRemoteEvent(data) {
+      if (data.date && data.date !== state.date) switchDate(data.date, false);
+      if (data.location && data.location !== state.location) switchLocation(data.location, false);
+      const ev = data.lastEvent;
+      if (!ev) return;
+      if (ev.type === 'clink') window.clinkCoffeeCups(false);
+      if (ev.type === 'wineClink') window.clinkWine(false);
+      if (ev.type === 'whisper') floatBubble(`💌 "${ev.payload.text}"`);
+      if (ev.type === 'affection') floatBubble(`${ev.payload.emoji} ${ev.payload.msg}`);
+      if (ev.type === 'heartbeat') triggerHeartbeatPulse(false);
+      if (ev.type === 'feed') showIncomingBite(ev.payload.treat, ev.payload.fromName || state.name2);
+      if (ev.type === 'biteAccepted') {
+        state.bitesShared++;
+        updateBitesBadge();
+        playChime(880, 0.14);
+        spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 14);
+        floatBubble(`🥰 ${ev.payload.byName || state.name2} loved the bite! "${ev.payload.reaction}"`);
+      }
+    }
+
+    window.leaveSyncRoom = () => {
+      if (roomUnsub) { roomUnsub(); roomUnsub = null; }
+      state.roomCode = null;
+      updateSyncUI(false);
+      showToast('🔗', 'Disconnected from Live Room');
+    };
+
+    function updateSyncUI(connected) {
+      document.getElementById('sync-disconnected-ui').classList.toggle('hidden', connected);
+      document.getElementById('sync-connected-ui').classList.toggle('hidden', !connected);
+      if (connected) {
+        document.getElementById('active-room-code').textContent = state.roomCode;
+        document.getElementById('live-sync-label').textContent = `Room ${state.roomCode}`;
+        document.getElementById('sync-status-line').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span><span>Synced • ${state.roomCode}</span>`;
+      } else {
+        document.getElementById('live-sync-label').textContent = 'Live Together';
+        document.getElementById('sync-status-line').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span><span>On a Date Together</span>`;
+      }
+    }
+
+    /* =========================================================================
+       3. WEB AUDIO API — SYNTHESIZED SOUNDSCAPE MIXER & UI EFFECTS
+       ========================================================================= */
+    let audioCtx = null, masterGain = null, isMuted = false;
+    const ambientNodes = {};
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.7;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function createNoiseBuffer(ctx) {
+      const len = ctx.sampleRate * 2;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      return buf;
+    }
+
+    window.setAmbientChannel = (type, val) => {
+      ensureAudio();
+      const v = parseFloat(val);
+      if (v <= 0.01) {
+        if (ambientNodes[type]) {
+          ambientNodes[type].stop();
+          delete ambientNodes[type];
+        }
+        return;
+      }
+      if (!ambientNodes[type]) {
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0;
+        gain.connect(masterGain);
+
+        if (type === 'rain') {
+          const src = audioCtx.createBufferSource();
+          src.buffer = createNoiseBuffer(audioCtx);
+          src.loop = true;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1150;
+          filter.Q.value = 0.65;
+          src.connect(filter).connect(gain);
+          src.start();
+          ambientNodes.rain = { gain, stop: () => src.stop() };
+        } else if (type === 'fire') {
+          const src = audioCtx.createBufferSource();
+          src.buffer = createNoiseBuffer(audioCtx);
+          src.loop = true;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 320;
+          src.connect(filter).connect(gain);
+          src.start();
+          ambientNodes.fire = { gain, stop: () => src.stop() };
+        } else if (type === 'ocean') {
+          const src = audioCtx.createBufferSource();
+          src.buffer = createNoiseBuffer(audioCtx);
+          src.loop = true;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 460;
+          const lfo = audioCtx.createOscillator();
+          lfo.frequency.value = 0.13;
+          const lfoG = audioCtx.createGain();
+          lfoG.gain.value = 0.12;
+          lfo.connect(lfoG).connect(gain.gain);
+          src.connect(filter).connect(gain);
+          src.start();
+          lfo.start();
+          ambientNodes.ocean = { gain, stop: () => { src.stop(); lfo.stop(); } };
+        } else if (type === 'piano') {
+          // Generative Soft Romantic Pad Chord Progression
+          const chords = [
+            [174.61, 220.0, 261.63, 329.63], // Fmaj7
+            [146.83, 174.61, 220.0, 261.63], // Dm7
+            [196.0, 246.94, 293.66, 349.23], // G7
+            [130.81, 164.81, 196.0, 246.94]  // Cmaj7
+          ];
+          let idx = 0;
+          const oscs = chords[0].map(f => {
+            const o = audioCtx.createOscillator();
+            o.type = 'sine';
+            o.frequency.value = f;
+            const g = audioCtx.createGain();
+            g.gain.value = 0.14;
+            o.connect(g).connect(gain);
+            o.start();
+            return o;
+          });
+          const interval = setInterval(() => {
+            idx = (idx + 1) % chords.length;
+            oscs.forEach((o, i) => o.frequency.setTargetAtTime(chords[idx][i], audioCtx.currentTime, 1.2));
+          }, 5000);
+          ambientNodes.piano = { gain, stop: () => { clearInterval(interval); oscs.forEach(o => o.stop()); } };
+        }
+      }
+      ambientNodes[type].gain.gain.setTargetAtTime(v * 0.35, audioCtx.currentTime, 0.1);
+    };
+
+    window.toggleMasterMute = () => {
+      ensureAudio();
+      isMuted = !isMuted;
+      masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.7, audioCtx.currentTime, 0.08);
+      document.getElementById('master-mute-btn').textContent = isMuted ? '🔇 Muted' : '🔊 Sound On';
+      document.getElementById('dock-sound-icon').textContent = isMuted ? '🔇' : '🎶';
+    };
+
+    function playChime(freq, vol = 0.12, dur = 0.6) {
+      if (isMuted) return;
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(g).connect(masterGain);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+
+    function playLubDub() {
+      if (isMuted) return;
+      ensureAudio();
+      [0, 0.22].forEach((delay, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(i === 0 ? 88 : 72, audioCtx.currentTime + delay);
+        osc.frequency.exponentialRampToValueAtTime(36, audioCtx.currentTime + delay + 0.16);
+        g.gain.setValueAtTime(0.32, audioCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + 0.18);
+        osc.connect(g).connect(masterGain);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + 0.2);
+      });
+    }
+
+    function playFireworkPop() {
+      if (isMuted) return;
+      ensureAudio();
+      const src = audioCtx.createBufferSource();
+      src.buffer = createNoiseBuffer(audioCtx);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 600 + Math.random() * 500;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.24, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+      src.connect(filter).connect(g).connect(masterGain);
+      src.start();
+      src.stop(audioCtx.currentTime + 0.36);
+    }
+
+    function playNomSound() {
+      if (isMuted) return;
+      ensureAudio();
+      // Cute soft double-pop "nom nom" + happy sparkle chime
+      [0, 0.13].forEach((delay, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(i === 0 ? 320 : 420, audioCtx.currentTime + delay);
+        osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + delay + 0.09);
+        g.gain.setValueAtTime(0.22, audioCtx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + 0.1);
+        osc.connect(g).connect(masterGain);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + 0.11);
+      });
+      setTimeout(() => playChime(783.99, 0.12, 0.4), 180);
+      setTimeout(() => playChime(1046.5, 0.11, 0.45), 290);
+    }
+
+    /* =========================================================================
+       3B. FEED EACH OTHER ENGINE (DRAG / TAP, ARC ANIMATION, RECEPTION)
+       ========================================================================= */
+    function renderSharedTrayHTML(sceneKey) {
+      const treats = SCENE_TREATS[sceneKey] || [];
+      return `
+        <div class="liquid-glass px-4 py-3 w-full max-w-2xl flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-rose-100 flex items-center gap-1.5">
+              <span>🍽️</span> Shared Treats — <span class="text-rose-200/80 font-normal">Tap or drag upward to feed ${state.name2}!</span>
+            </span>
+            <button onclick="refillSceneTreats('${sceneKey}')" class="liquid-pill px-2.5 py-0.5 text-[11px] text-rose-100">✨ Refill</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            ${treats.map(t => `
+              <button
+                draggable="true"
+                ondragstart="handleTreatDragStart(event, '${sceneKey}', '${t.id}')"
+                ondragend="handleTreatDragEnd(event)"
+                onclick="feedFromScene('${sceneKey}', '${t.id}', event)"
+                class="treat-chip px-3 py-1.5 flex items-center gap-1.5 text-xs text-rose-50 cursor-grab active:cursor-grabbing ${t.count <= 0 ? 'opacity-40' : ''}">
+                <span class="text-lg">${t.emoji}</span>
+                <span class="font-medium">${t.name}</span>
+                <span class="text-[10px] bg-black/35 px-1.5 py-0.5 rounded-full text-rose-200">${t.count}/${t.max}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    let draggedTreatInfo = null;
+
+    window.handleTreatDragStart = (e, sceneKey, treatId) => {
+      draggedTreatInfo = { sceneKey, treatId };
+      const zone = document.getElementById('feed-drop-zone');
+      document.getElementById('feed-drop-label').textContent = `Drop here to feed ${state.name2}!`;
+      zone.classList.remove('hidden');
+      if (e.dataTransfer) e.dataTransfer.setData('text/plain', treatId);
+    };
+
+    window.handleTreatDragEnd = (e) => {
+      document.getElementById('feed-drop-zone').classList.add('hidden');
+      if (draggedTreatInfo && e.clientY < window.innerHeight * 0.55) {
+        window.feedFromScene(draggedTreatInfo.sceneKey, draggedTreatInfo.treatId, e);
+      }
+      draggedTreatInfo = null;
+    };
+
+    window.feedFromScene = (sceneKey, treatId, evt) => {
+      const list = SCENE_TREATS[sceneKey] || [];
+      const treat = list.find(t => t.id === treatId);
+      if (!treat) return;
+      if (treat.count <= 0) {
+        showToast('🍽️', `Plate empty! Tap Refill for more ${treat.name}s`);
+        return;
+      }
+      treat.count--;
+      triggerFeedAction(treat, evt);
+      // Re-render active scene to update remaining count badges
+      if (state.date === sceneKey) {
+        const container = document.getElementById('scene-container');
+        if (sceneKey === 'coffee') renderCoffeeDate(container);
+        else if (sceneKey === 'dinner') renderDinnerDate(container);
+        else if (sceneKey === 'movie') renderMovieDate(container);
+        else if (sceneKey === 'picnic') renderPicnicDate(container);
+      }
+    };
+
+    window.feedGlobalTreat = (treatId, evt) => {
+      const treat = GLOBAL_TREATS.find(t => t.id === treatId);
+      if (!treat) return;
+      document.getElementById('feed-popover').classList.add('hidden');
+      triggerFeedAction(treat, evt);
+    };
+
+    function triggerFeedAction(treat, evt) {
+      playChime(659.25, 0.12, 0.35);
+      const startX = evt && evt.clientX ? evt.clientX : window.innerWidth / 2;
+      const startY = evt && evt.clientY ? evt.clientY : window.innerHeight - 120;
+      const targetX = window.innerWidth / 2;
+      const targetY = Math.max(120, window.innerHeight * 0.25);
+
+      // Animated flying treat + utensil arc
+      const fly = document.createElement('div');
+      fly.className = 'feed-arc-fly flex items-center gap-1 text-4xl';
+      fly.innerHTML = `<span>${treat.utensil}</span><span>${treat.emoji}</span>`;
+      fly.style.left = startX + 'px';
+      fly.style.top = startY + 'px';
+      fly.style.setProperty('--fx', (targetX - startX) + 'px');
+      fly.style.setProperty('--fy', (targetY - startY) + 'px');
+      document.getElementById('floating-layer').appendChild(fly);
+      setTimeout(() => fly.remove(), 880);
+
+      spawnHeartBurst(targetX, targetY, 8);
+      showToast(treat.utensil, `Say ahh! Feeding ${state.name2} a ${treat.name} ${treat.emoji}`);
+      broadcastEvent('feed', { treat, fromName: state.name1 });
+
+      // In solo/preview mode (or when toggle is on), show the interactive "Take a Bite!" prompt
+      if (!state.roomCode || state.previewPartnerBite) {
+        setTimeout(() => showIncomingBite(treat, state.name1), 760);
+      }
+    }
+
+    function showIncomingBite(treat, fromName) {
+      state.pendingIncomingTreat = treat;
+      document.getElementById('incoming-utensil').textContent = treat.utensil || '🥄';
+      document.getElementById('incoming-treat-emoji').textContent = treat.emoji;
+      document.getElementById('incoming-bite-title').textContent = `${fromName} is feeding you!`;
+      document.getElementById('incoming-bite-desc').textContent = `Open wide for a delicious ${treat.name} ${treat.emoji}`;
+      const overlay = document.getElementById('incoming-bite-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    window.dismissIncomingBite = () => {
+      const overlay = document.getElementById('incoming-bite-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    };
+
+    window.takeBite = () => {
+      window.dismissIncomingBite();
+      playNomSound();
+      state.bitesShared++;
+      updateBitesBadge();
+      const reaction = YUMMY_REACTIONS[Math.floor(Math.random() * YUMMY_REACTIONS.length)];
+      spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 18);
+      floatBubble(`😋 ${reaction}`);
+      broadcastEvent('biteAccepted', { byName: state.name2, reaction });
+    };
+
+    window.feedOneBack = () => {
+      const treat = state.pendingIncomingTreat || GLOBAL_TREATS[0];
+      window.dismissIncomingBite();
+      playNomSound();
+      state.bitesShared++;
+      updateBitesBadge();
+      triggerFeedAction(treat, null);
+    };
+
+    window.refillSceneTreats = (sceneKey) => {
+      (SCENE_TREATS[sceneKey] || []).forEach(t => { t.count = t.max; });
+      playChime(783.99, 0.1);
+      showToast('✨', 'Fresh treats refilled on the plate!');
+      window.switchDate(state.date, false);
+    };
+
+    window.refillAllTreats = () => {
+      Object.values(SCENE_TREATS).forEach(list => list.forEach(t => { t.count = t.max; }));
+      playChime(783.99, 0.1);
+      showToast('✨', 'All date plates refilled with fresh treats!');
+      window.switchDate(state.date, false);
+    };
+
+    function updateBitesBadge() {
+      const el = document.getElementById('bites-shared-badge');
+      if (el) el.textContent = `${state.bitesShared} Bites Shared`;
+    }
+
+    window.toggleFeedPopover = () => {
+      document.getElementById('affection-popover').classList.add('hidden');
+      const pop = document.getElementById('feed-popover');
+      pop.classList.toggle('hidden');
+      if (!pop.classList.contains('hidden')) {
+        document.getElementById('global-treats-grid').innerHTML = GLOBAL_TREATS.map(t => `
+          <button onclick="feedGlobalTreat('${t.id}', event)" class="treat-chip py-2 px-1 flex flex-col items-center justify-center gap-0.5 text-center">
+            <span class="text-xl">${t.emoji}</span>
+            <span class="text-[10px] leading-tight text-rose-100 truncate w-full">${t.name.split(' ')[0]}</span>
+          </button>
+        `).join('');
+      }
+    };
+
+    /* =========================================================================
+       4. DATE & LOCATION SWITCHING
+       ========================================================================= */
+    let sceneCleanup = null;
+
+    window.switchDate = (dateId, shouldBroadcast = true) => {
+      state.date = dateId;
+      document.getElementById('date-select').value = dateId;
+      const meta = DATE_META[dateId];
+      document.getElementById('stage-title').textContent = meta.title;
+      document.getElementById('stage-subtitle').textContent = meta.sub;
+
+      if (typeof sceneCleanup === 'function') { sceneCleanup(); sceneCleanup = null; }
+      const container = document.getElementById('scene-container');
+
+      if (dateId === 'coffee') renderCoffeeDate(container);
+      else if (dateId === 'dinner') renderDinnerDate(container);
+      else if (dateId === 'stargazing') renderStargazingDate(container);
+      else if (dateId === 'movie') renderMovieDate(container);
+      else if (dateId === 'window') renderRainyWindowDate(container);
+      else if (dateId === 'dance') renderSlowDanceDate(container);
+      else if (dateId === 'picnic') renderPicnicDate(container);
+      else if (dateId === 'fireworks') renderFireworksDate(container);
+
+      if (shouldBroadcast) broadcastEvent('date', { date: dateId });
+      playChime(523.25, 0.1);
+    };
+
+    window.switchLocation = (locId, shouldBroadcast = true) => {
+      state.location = locId;
+      document.getElementById('location-select').value = locId;
+      resetLocationParticles();
+      showToast('✨', `Atmosphere: ${LOCATION_NAMES[locId]}`);
+      if (shouldBroadcast) broadcastEvent('location', { location: locId });
+    };
+
+    /* =========================================================================
+       5. EIGHT INTERACTIVE DATE EXPERIENCES
+       ========================================================================= */
+
+    /* --- 1. COFFEE DATE --- */
+    const COFFEE_DRINKS = {
+      'Heart Latte': { color: '#d88c68', art: '🤍' },
+      'Rose Matcha': { color: '#8ab87b', art: '🌸' },
+      'Hot Chocolate': { color: '#5c2d1b', art: '☁️' },
+      'Iced Caramel': { color: '#b56e35', art: '🧊' }
+    };
+    const PASTRIES = [
+      { name: 'Butter Croissant', icon: '🥐' },
+      { name: 'Strawberry Tart', icon: '🍓' },
+      { name: 'Rose Macarons', icon: '🧁' },
+      { name: 'Tiramisu Slice', icon: '🍰' }
+    ];
+
+    function renderCoffeeDate(container) {
+      const lDrink = COFFEE_DRINKS[state.leftDrink];
+      const rDrink = COFFEE_DRINKS[state.rightDrink];
+      const pastry = PASTRIES[state.pastryIndex];
+
+      container.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full">
+          <!-- Circular Marble / Rose-Oak Café Table -->
+          <div class="relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] rounded-full cafe-table flex items-center justify-center p-6">
+            <div class="absolute inset-4 rounded-full border border-rose-200/15 pointer-events-none"></div>
+
+            <!-- Warm Table Lamp Glow (Top Center) -->
+            <div class="absolute top-5 left-1/2 -translate-x-1/2 flex flex-col items-center">
+              <div class="w-16 h-16 rounded-full bg-amber-300/20 blur-xl absolute -top-2"></div>
+              <span class="text-2xl sm:text-3xl relative z-10 drop-shadow-[0_0_12px_rgba(255,210,140,0.8)]">🌹</span>
+            </div>
+
+            <!-- Two Detailed Ceramic Coffee Cups -->
+            <div class="flex items-center justify-center gap-10 sm:gap-16 z-10 mt-2">
+              <!-- Left Cup -->
+              <div id="cup-left" onclick="sipCoffee('left')" class="cursor-pointer flex flex-col items-center group">
+                <svg class="w-11 h-9 -mb-2 overflow-visible" viewBox="0 0 44 36">
+                  <path class="steam-1" d="M12 32 Q8 20 14 10" stroke="rgba(255,240,244,0.7)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  <path class="steam-2" d="M22 32 Q26 18 20 8" stroke="rgba(255,240,244,0.8)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path class="steam-3" d="M32 32 Q28 20 34 10" stroke="rgba(255,240,244,0.65)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform">
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#fff5f7] p-1.5 relative flex items-center justify-center shadow-inner">
+                    <div class="absolute -left-3 w-4 h-6 rounded-l-full border-4 border-[#fff5f7]"></div>
+                    <div class="w-full h-full rounded-full flex items-center justify-center transition-all duration-500"
+                      style="background: radial-gradient(circle, ${lDrink.color} 45%, #3a190d 100%); transform: scale(${0.55 + (state.leftLevel / 100) * 0.45});">
+                      <span class="text-xl">${lDrink.art}</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="mt-1.5 text-[11px] bg-black/35 px-2.5 py-0.5 rounded-full text-rose-100">${state.leftDrink} (${state.leftLevel}%)</span>
+              </div>
+
+              <!-- Right Cup -->
+              <div id="cup-right" onclick="sipCoffee('right')" class="cursor-pointer flex flex-col items-center group">
+                <svg class="w-11 h-9 -mb-2 overflow-visible" viewBox="0 0 44 36">
+                  <path class="steam-1" d="M12 32 Q16 20 10 10" stroke="rgba(255,240,244,0.7)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  <path class="steam-2" d="M22 32 Q18 18 24 8" stroke="rgba(255,240,244,0.8)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path class="steam-3" d="M32 32 Q36 20 30 10" stroke="rgba(255,240,244,0.65)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform">
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#fff5f7] p-1.5 relative flex items-center justify-center shadow-inner">
+                    <div class="absolute -right-3 w-4 h-6 rounded-r-full border-4 border-[#fff5f7]"></div>
+                    <div class="w-full h-full rounded-full flex items-center justify-center transition-all duration-500"
+                      style="background: radial-gradient(circle, ${rDrink.color} 45%, #3a190d 100%); transform: scale(${0.55 + (state.rightLevel / 100) * 0.45});">
+                      <span class="text-xl">${rDrink.art}</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="mt-1.5 text-[11px] bg-black/35 px-2.5 py-0.5 rounded-full text-rose-100">${state.rightDrink} (${state.rightLevel}%)</span>
+              </div>
+            </div>
+
+            <!-- Shared Pastry Plate (Bottom Center) -->
+            <button onclick="sharePastry()" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center group">
+              <div class="px-5 py-1.5 rounded-full bg-white/15 border border-white/30 backdrop-blur-md flex items-center gap-2 shadow-lg group-hover:scale-105 transition-transform">
+                <span class="text-2xl">${pastry.icon}</span>
+                <span class="text-[11px] text-rose-50 font-medium">${pastry.name}</span>
+              </div>
+            </button>
+
+            <!-- Interactive Folded Napkin Note (Bottom Right) -->
+            <button onclick="openNapkinEditor()" title="Write a love note on the napkin"
+              class="absolute bottom-14 right-7 sm:right-10 w-11 h-11 rotate-12 rounded-md bg-rose-50/90 text-rose-900 shadow-lg flex items-center justify-center text-lg hover:scale-110 transition-transform">
+              📝
+            </button>
+          </div>
+
+          <!-- Coffee Controls -->
+          <div class="liquid-glass px-4 py-2.5 flex flex-wrap items-center justify-center gap-2 max-w-2xl">
+            <button onclick="clinkCoffeeCups(true)" class="btn-rose px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-white">☕ Clink Cups</button>
+            <select onchange="changeCoffee('left', this.value)" class="liquid-pill px-3 py-1.5 text-xs text-rose-50 bg-transparent outline-none">
+              ${Object.keys(COFFEE_DRINKS).map(d => `<option value="${d}" class="bg-[#28040d]" ${d === state.leftDrink ? 'selected' : ''}>Left: ${d}</option>`).join('')}
+            </select>
+            <select onchange="changeCoffee('right', this.value)" class="liquid-pill px-3 py-1.5 text-xs text-rose-50 bg-transparent outline-none">
+              ${Object.keys(COFFEE_DRINKS).map(d => `<option value="${d}" class="bg-[#28040d]" ${d === state.rightDrink ? 'selected' : ''}>Right: ${d}</option>`).join('')}
+            </select>
+            <button onclick="cyclePastry()" class="liquid-pill px-3 py-1.5 text-xs text-rose-50">🍰 Switch Pastry</button>
+          </div>
+
+          <!-- Napkin Note Display -->
+          <div id="napkin-display" onclick="openNapkinEditor()" class="cursor-pointer liquid-pill px-4 py-1.5 text-xs italic font-romantic text-rose-100/90">
+            📝 Napkin Note: "${state.napkinNote}"
+          </div>
+
+          <!-- Interactive Feed Each Other Shared Tray -->
+          ${renderSharedTrayHTML('coffee')}
+        </div>
+      `;
+    }
+
+    window.clinkCoffeeCups = (shouldBroadcast = true) => {
+      const l = document.getElementById('cup-left'), r = document.getElementById('cup-right');
+      if (!l || !r) return;
+      l.classList.remove('clink-left'); r.classList.remove('clink-right');
+      void l.offsetWidth;
+      l.classList.add('clink-left'); r.classList.add('clink-right');
+      playChime(783.99, 0.16); setTimeout(() => playChime(1046.5, 0.14), 110);
+      spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2 - 20, 16);
+      showToast('☕', 'Cheers to us! Warm coffee & warmer hearts ❤️');
+      if (shouldBroadcast) broadcastEvent('clink');
+    };
+
+    window.sipCoffee = (side) => {
+      if (side === 'left') state.leftLevel = state.leftLevel <= 25 ? 100 : state.leftLevel - 25;
+      else state.rightLevel = state.rightLevel <= 25 ? 100 : state.rightLevel - 25;
+      playChime(587.33, 0.1);
+      renderCoffeeDate(document.getElementById('scene-container'));
+      const lvl = side === 'left' ? state.leftLevel : state.rightLevel;
+      showToast('🤍', lvl === 100 ? 'Refilled your cup fresh & hot!' : 'Taking a cozy sip together...');
+    };
+
+    window.changeCoffee = (side, drink) => {
+      if (side === 'left') { state.leftDrink = drink; state.leftLevel = 100; }
+      else { state.rightDrink = drink; state.rightLevel = 100; }
+      renderCoffeeDate(document.getElementById('scene-container'));
+    };
+
+    window.cyclePastry = () => {
+      state.pastryIndex = (state.pastryIndex + 1) % PASTRIES.length;
+      renderCoffeeDate(document.getElementById('scene-container'));
+    };
+
+    window.sharePastry = () => {
+      const p = PASTRIES[state.pastryIndex];
+      playChime(698.46, 0.12);
+      floatBubble(`${p.icon} Shared a sweet bite of ${p.name} ❤️`);
+    };
+
+    window.openNapkinEditor = () => {
+      const el = document.getElementById('napkin-display');
+      el.innerHTML = `<form onsubmit="saveNapkinNote(event)" class="flex items-center gap-2">
+        <input id="napkin-input" type="text" maxlength="60" value="${state.napkinNote}" class="bg-black/40 border border-rose-200/30 rounded-full px-3 py-1 text-xs text-white outline-none w-56" />
+        <button type="submit" class="btn-rose px-3 py-1 rounded-full text-xs text-white">Save</button>
+      </form>`;
+      document.getElementById('napkin-input').focus();
+    };
+
+    window.saveNapkinNote = (e) => {
+      e.preventDefault();
+      state.napkinNote = document.getElementById('napkin-input').value.trim() || 'Always yours ❤️';
+      renderCoffeeDate(document.getElementById('scene-container'));
+      showToast('📝', 'Saved your love note on the napkin');
+    };
+
+    /* --- 2. CANDLELIGHT DINNER --- */
+    const WINES = {
+      'Red Wine': 'from-[#66071c] to-[#c9183e]',
+      'Rosé': 'from-[#d95b7a] to-[#ffb3c6]',
+      'Sparkling Cider': 'from-[#d49b35] to-[#ffe699]'
+    };
+    const DISHES = [
+      { name: 'Truffle Pasta', icon: '🍝' },
+      { name: 'Heart Pizza', icon: '🍕' },
+      { name: 'Sushi Platter', icon: '🍣' },
+      { name: 'Chocolate Fondue', icon: '🍫🍓' }
+    ];
+
+    function renderDinnerDate(container) {
+      const dish = DISHES[state.dishIndex];
+      const wineGrad = WINES[state.wineType];
+      container.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full">
+          <div class="relative w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] rounded-full dinner-table shadow-[0_0_90px_rgba(255,180,100,0.36)] flex items-center justify-center">
+            <!-- Center Multi-Layered Flickering Candles -->
+            <div class="relative z-20 flex items-end gap-2">
+              <div class="absolute -inset-8 rounded-full bg-amber-300/25 blur-2xl animate-pulse pointer-events-none"></div>
+              <div class="flex flex-col items-center">
+                <div class="flame-anim w-3.5 h-6 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 shadow-[0_0_16px_#ffd285]"></div>
+                <div class="w-6 h-12 rounded-t bg-gradient-to-b from-[#fff5ea] to-[#e4c3b0]"></div>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="flame-anim w-4 h-7 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 shadow-[0_0_20px_#ffd285]"></div>
+                <div class="w-7 h-16 rounded-t bg-gradient-to-b from-[#fff5ea] to-[#e4c3b0]"></div>
+              </div>
+            </div>
+
+            <!-- Left Crystal Wine Glass -->
+            <div id="wine-l" onclick="clinkWine(true)" class="cursor-pointer absolute left-8 sm:left-12 top-1/2 -translate-y-1/2 flex flex-col items-center group">
+              <div class="w-12 h-14 rounded-b-full rounded-t-md bg-white/15 border border-white/40 backdrop-blur-md overflow-hidden flex items-end justify-center shadow-lg">
+                <div class="w-full bg-gradient-to-t ${wineGrad} transition-all duration-500" style="height:${state.wineLevel * 0.65}%"></div>
+              </div>
+              <div class="w-1 h-7 bg-white/45"></div>
+              <div class="w-9 h-1.5 rounded-full bg-white/45"></div>
+            </div>
+
+            <!-- Right Crystal Wine Glass -->
+            <div id="wine-r" onclick="clinkWine(true)" class="cursor-pointer absolute right-8 sm:right-12 top-1/2 -translate-y-1/2 flex flex-col items-center group">
+              <div class="w-12 h-14 rounded-b-full rounded-t-md bg-white/15 border border-white/40 backdrop-blur-md overflow-hidden flex items-end justify-center shadow-lg">
+                <div class="w-full bg-gradient-to-t ${wineGrad} transition-all duration-500" style="height:${state.wineLevel * 0.65}%"></div>
+              </div>
+              <div class="w-1 h-7 bg-white/45"></div>
+              <div class="w-9 h-1.5 rounded-full bg-white/45"></div>
+            </div>
+
+            <!-- Top & Bottom Gourmet Plates -->
+            <div class="absolute top-6 left-1/2 -translate-x-1/2 w-24 h-12 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-2xl">${dish.icon}</div>
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 w-24 h-12 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-2xl">${dish.icon}</div>
+          </div>
+
+          <div class="liquid-glass px-4 py-2.5 flex flex-wrap items-center justify-center gap-2">
+            <button onclick="clinkWine(true)" class="btn-rose px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-white">🥂 Cheers</button>
+            <button onclick="swirlWine()" class="liquid-pill px-3 py-1.5 text-xs text-rose-50">🌀 Swirl</button>
+            <button onclick="sipWine()" class="liquid-pill px-3 py-1.5 text-xs text-rose-50">🍷 Sip</button>
+            <select onchange="state.wineType=this.value; renderDinnerDate(document.getElementById('scene-container'))" class="liquid-pill px-3 py-1.5 text-xs text-rose-50 bg-transparent outline-none">
+              ${Object.keys(WINES).map(w => `<option value="${w}" class="bg-[#28040d]" ${w === state.wineType ? 'selected' : ''}>${w}</option>`).join('')}
+            </select>
+            <button onclick="state.dishIndex=(state.dishIndex+1)%${DISHES.length}; renderDinnerDate(document.getElementById('scene-container'))" class="liquid-pill px-3 py-1.5 text-xs text-rose-50">🍽️ ${dish.name}</button>
+            <button onclick="floatBubble('${dish.icon} Shared a romantic bite of ${dish.name} ❤️'); playChime(698,0.12)" class="liquid-pill px-3 py-1.5 text-xs text-rose-50">❤️ Share a Bite</button>
+          </div>
+
+          <!-- Interactive Feed Each Other Dinner & Dessert Tray -->
+          ${renderSharedTrayHTML('dinner')}
+        </div>
+      `;
+    }
+
+    window.clinkWine = (shouldBroadcast = true) => {
+      const l = document.getElementById('wine-l'), r = document.getElementById('wine-r');
+      if (!l || !r) return;
+      l.classList.remove('clink-left'); r.classList.remove('clink-right');
+      void l.offsetWidth;
+      l.classList.add('clink-left'); r.classList.add('clink-right');
+      playChime(1174.66, 0.14); setTimeout(() => playChime(1567.98, 0.12), 90);
+      spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2 - 20, 16);
+      showToast('🥂', 'Crystal cheers to our forever!');
+      if (shouldBroadcast) broadcastEvent('wineClink');
+    };
+    window.swirlWine = () => {
+      ['wine-l', 'wine-r'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.classList.remove('swirl-anim'); void el.offsetWidth; el.classList.add('swirl-anim'); }
+      });
+      playChime(523.25, 0.08);
+    };
+    window.sipWine = () => {
+      state.wineLevel = state.wineLevel <= 30 ? 100 : state.wineLevel - 35;
+      renderDinnerDate(document.getElementById('scene-container'));
+      showToast('🍷', state.wineLevel === 100 ? 'Poured a fresh glass!' : 'Savoring every sip together...');
+    };
+
+    /* --- 3. STARGAZING NIGHT --- */
+    function renderStargazingDate(container) {
+      container.innerHTML = `
+        <div class="flex flex-col items-center gap-3.5 w-full max-w-3xl">
+          <div class="relative w-full h-[300px] sm:h-[360px] liquid-glass overflow-hidden">
+            <canvas id="star-canvas" class="w-full h-full cursor-crosshair block"></canvas>
+            <div class="absolute top-3 left-4 liquid-pill px-3 py-1 text-xs text-rose-100 pointer-events-none">
+              ✨ <span id="constellation-lbl">${state.constellationName}</span>
+            </div>
+          </div>
+          <div class="liquid-glass px-4 py-2.5 flex flex-wrap items-center justify-center gap-2 w-full">
+            <input id="wish-input" type="text" maxlength="45" placeholder="Type a wish for the shooting star..."
+              class="bg-black/30 border border-rose-200/25 rounded-full px-3.5 py-1.5 text-xs text-white outline-none w-56" />
+            <button id="launch-wish-btn" class="btn-rose px-4 py-1.5 rounded-full text-xs font-semibold text-white">🌠 Make a Wish</button>
+            <input id="const-name-input" type="text" maxlength="26" value="${state.constellationName}"
+              class="bg-black/30 border border-rose-200/25 rounded-full px-3 py-1.5 text-xs text-white outline-none w-40" />
+            <button id="clear-const-btn" class="liquid-pill px-3 py-1.5 text-xs text-rose-50">Clear</button>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById('star-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
+
+      const stars = Array.from({ length: 50 }, () => ({
+        x: Math.random() * (canvas.width - 30) + 15,
+        y: Math.random() * (canvas.height - 40) + 20,
+        r: Math.random() * 2 + 1.5,
+        p: Math.random() * Math.PI * 2
+      }));
+      let links = [], meteors = [], raf;
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        let best = null, dist = 42;
+        stars.forEach(s => { const d = Math.hypot(s.x - mx, s.y - my); if (d < dist) { dist = d; best = s; } });
+        if (best) { links.push(best); playChime(620 + links.length * 38, 0.1); }
+      });
+
+      document.getElementById('const-name-input').addEventListener('input', (e) => {
+        state.constellationName = e.target.value || 'Our Forever Star';
+        document.getElementById('constellation-lbl').textContent = state.constellationName;
+      });
+      document.getElementById('clear-const-btn').addEventListener('click', () => { links = []; });
+      document.getElementById('launch-wish-btn').addEventListener('click', () => {
+        const wish = document.getElementById('wish-input').value.trim() || 'Forever together ✨';
+        document.getElementById('wish-input').value = '';
+        meteors.push({ x: 30, y: 30 + Math.random() * 80, vx: 7.5, vy: 2.3, life: 1 });
+        playChime(880, 0.14); setTimeout(() => playChime(1174, 0.12), 110);
+        floatBubble(`🌠 Wish sent to the cosmos: "${wish}"`);
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (links.length > 1) {
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(255, 175, 198, 0.85)';
+          ctx.lineWidth = 1.8;
+          ctx.shadowColor = '#ff5277'; ctx.shadowBlur = 10;
+          links.forEach((s, i) => i === 0 ? ctx.moveTo(s.x, s.y) : ctx.lineTo(s.x, s.y));
+          ctx.stroke(); ctx.shadowBlur = 0;
+        }
+        const t = Date.now() * 0.003;
+        stars.forEach(s => {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 240, 246, ${0.5 + 0.5 * Math.sin(t + s.p)})`;
+          ctx.fill();
+        });
+        meteors.forEach(m => {
+          const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
+          g.addColorStop(0, `rgba(255, 240, 210, ${m.life})`);
+          g.addColorStop(1, 'rgba(255, 82, 119, 0)');
+          ctx.strokeStyle = g; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14); ctx.stroke();
+          m.x += m.vx; m.y += m.vy; m.life -= 0.016;
+        });
+        meteors = meteors.filter(m => m.life > 0);
+        raf = requestAnimationFrame(draw);
+      }
+      draw();
+      sceneCleanup = () => cancelAnimationFrame(raf);
+    }
+
+    /* --- 4. COZY MOVIE NIGHT --- */
+    const MOVIE_MOODS = {
+      'Starry Romance': { bg: 'from-rose-500/45 via-purple-800/40 to-black/75', glow: 'shadow-[0_0_85px_rgba(255,82,119,0.45)]', icon: '🌌💑', text: 'Under the Velvet Stars' },
+      'Rainy Lo-Fi Drive': { bg: 'from-amber-500/30 via-rose-800/45 to-slate-950/80', glow: 'shadow-[0_0_85px_rgba(255,170,110,0.4)]', icon: '🌧️🚗', text: 'Midnight City Lo-Fi Drive' },
+      'Fireplace Cinema': { bg: 'from-orange-500/40 via-red-900/50 to-black/80', glow: 'shadow-[0_0_85px_rgba(255,120,60,0.48)]', icon: '🔥🎬', text: 'Warm Hearth Classic Reel' }
+    };
+
+    function renderMovieDate(container) {
+      const m = MOVIE_MOODS[state.movieMood];
+      container.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full max-w-2xl">
+          <div class="w-full liquid-glass p-3 sm:p-4 transition-all duration-700 ${m.glow} ${state.cuddleDim ? 'brightness-75 scale-[1.01]' : ''}">
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br ${m.bg} border border-white/25 flex flex-col items-center justify-center">
+              ${state.youtubeId ? `
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/${state.youtubeId}?autoplay=0&rel=0" frameborder="0" allowfullscreen></iframe>
+              ` : `
+                <span class="text-5xl sm:text-6xl mb-2 animate-heart">${m.icon}</span>
+                <h3 class="font-romantic text-xl sm:text-2xl text-white">${state.movieMood}</h3>
+                <p class="text-xs text-rose-100/80 mt-1">${m.text}</p>
+              `}
+            </div>
+            <div class="mt-3 flex items-end justify-center gap-10">
+              <span class="text-3xl">🧋</span>
+              <button onclick="tossPopcorn(event)" class="flex flex-col items-center group">
+                <span class="text-5xl group-hover:scale-110 transition-transform">🍿</span>
+                <span class="text-[10px] text-rose-200/85">Tap to toss popcorn</span>
+              </button>
+              <span class="text-3xl">🥤</span>
+            </div>
+          </div>
+
+          <div class="liquid-glass px-4 py-2.5 flex flex-wrap items-center justify-center gap-2 w-full">
+            ${Object.keys(MOVIE_MOODS).map(k => `
+              <button onclick="state.movieMood='${k}'; state.youtubeId=''; renderMovieDate(document.getElementById('scene-container'))"
+                class="liquid-pill px-3 py-1.5 text-xs ${!state.youtubeId && state.movieMood === k ? 'active' : ''}">${k}</button>
+            `).join('')}
+            <button onclick="state.cuddleDim=!state.cuddleDim; renderMovieDate(document.getElementById('scene-container'))" class="liquid-pill px-3 py-1.5 text-xs">
+              ${state.cuddleDim ? '💡 Brighten' : '🌙 Cuddle Closer'}
+            </button>
+            <form onsubmit="loadYouTube(event)" class="flex items-center gap-1.5">
+              <input id="yt-url" type="text" placeholder="Paste YouTube URL..." class="bg-black/30 border border-rose-200/25 rounded-full px-3 py-1 text-xs text-white outline-none w-36" />
+              <button type="submit" class="btn-rose px-3 py-1 rounded-full text-xs text-white">Watch</button>
+            </form>
+          </div>
+
+          <!-- Interactive Feed Each Other Movie Snacks Tray -->
+          ${renderSharedTrayHTML('movie')}
+        </div>
+      `;
+    }
+
+    window.loadYouTube = (e) => {
+      e.preventDefault();
+      const url = document.getElementById('yt-url').value.trim();
+      const match = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      if (!match) { showToast('🎬', 'Paste a valid YouTube link'); return; }
+      state.youtubeId = match[1];
+      renderMovieDate(document.getElementById('scene-container'));
+    };
+
+    window.tossPopcorn = (e) => {
+      playChime(660, 0.1);
+      const layer = document.getElementById('floating-layer');
+      for (let i = 0; i < 7; i++) {
+        const el = document.createElement('div');
+        el.textContent = i % 2 === 0 ? '🍿' : '❤️';
+        el.className = 'fixed text-xl popcorn-fly pointer-events-none';
+        el.style.left = e.clientX + 'px'; el.style.top = e.clientY + 'px';
+        el.style.setProperty('--tx', (Math.random() - 0.5) * 150 + 'px');
+        el.style.setProperty('--ty', (-Math.random() * 120 - 30) + 'px');
+        el.style.setProperty('--rot', (Math.random() - 0.5) * 100 + 'deg');
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+      showToast('🍿', 'Tossed you some warm buttered popcorn!');
+    };
+
+    /* --- 5. RAINY WINDOW --- */
+    function renderRainyWindowDate(container) {
+      container.innerHTML = `
+        <div class="flex flex-col items-center gap-3.5 w-full max-w-2xl">
+          <div class="relative w-full h-[300px] sm:h-[360px] liquid-glass overflow-hidden border-2 border-rose-200/30">
+            <canvas id="rain-drops-bg" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+            <canvas id="fog-draw-canvas" class="relative z-10 w-full h-full touch-none cursor-crosshair block"></canvas>
+            <div class="absolute bottom-2 inset-x-0 z-20 flex justify-between px-6 pointer-events-none text-2xl">
+              <span>☕</span><span class="text-[11px] text-rose-100/80 self-end">Draw hearts or initials on the foggy glass</span><span>☕</span>
+            </div>
+          </div>
+          <button id="refog-btn" class="btn-rose px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-white">🌫️ Re-fog Glass</button>
+        </div>
+      `;
+
+      const fog = document.getElementById('fog-draw-canvas');
+      const fctx = fog.getContext('2d');
+      const bg = document.getElementById('rain-drops-bg');
+      const bctx = bg.getContext('2d');
+
+      function initFog() {
+        fog.width = fog.clientWidth; fog.height = fog.clientHeight;
+        bg.width = bg.clientWidth; bg.height = bg.clientHeight;
+        fctx.globalCompositeOperation = 'source-over';
+        fctx.fillStyle = 'rgba(240, 200, 212, 0.44)';
+        fctx.fillRect(0, 0, fog.width, fog.height);
+      }
+      initFog();
+
+      let drawing = false;
+      const pos = (e) => {
+        const r = fog.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - r.left, y: cy - r.top };
+      };
+      const wipe = (e) => {
+        if (!drawing) return;
+        const p = pos(e);
+        fctx.globalCompositeOperation = 'destination-out';
+        fctx.beginPath(); fctx.arc(p.x, p.y, 16, 0, Math.PI * 2); fctx.fill();
+      };
+
+      fog.addEventListener('mousedown', (e) => { drawing = true; wipe(e); });
+      fog.addEventListener('mousemove', wipe);
+      window.addEventListener('mouseup', () => drawing = false);
+      fog.addEventListener('touchstart', (e) => { drawing = true; wipe(e); }, { passive: false });
+      fog.addEventListener('touchmove', (e) => { e.preventDefault(); wipe(e); }, { passive: false });
+      fog.addEventListener('touchend', () => drawing = false);
+      document.getElementById('refog-btn').addEventListener('click', initFog);
+
+      // Sliding raindrops behind fog
+      const drops = Array.from({ length: 28 }, () => ({ x: Math.random() * bg.width, y: Math.random() * bg.height, vy: 0.7 + Math.random() * 1.4, r: 2 + Math.random() * 2.5 }));
+      let raf;
+      function animDrops() {
+        bctx.clearRect(0, 0, bg.width, bg.height);
+        drops.forEach(d => {
+          d.y += d.vy;
+          if (d.y > bg.height) { d.y = -10; d.x = Math.random() * bg.width; }
+          bctx.fillStyle = 'rgba(255, 225, 235, 0.45)';
+          bctx.beginPath(); bctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); bctx.fill();
+        });
+        raf = requestAnimationFrame(animDrops);
+      }
+      animDrops();
+      sceneCleanup = () => cancelAnimationFrame(raf);
+    }
+
+    /* --- 6. MIDNIGHT SLOW DANCE --- */
+    function renderSlowDanceDate(container) {
+      container.innerHTML = `
+        <div class="flex flex-col items-center gap-3 w-full max-w-2xl">
+          <div id="dance-floor" class="relative w-full h-[320px] sm:h-[370px] liquid-glass overflow-hidden cursor-pointer select-none">
+            <canvas id="dance-canvas" class="w-full h-full block"></canvas>
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 liquid-pill px-4 py-1 text-xs text-rose-100 pointer-events-none">
+              Press &amp; Hold anywhere to spin faster ✨
+            </div>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById('dance-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
+
+      let angle = 0, speed = 0.018, spinning = false, stardust = [], raf;
+      const whispers = ['Hold me closer...', 'Dancing in the moonlight ✨', 'My heart beats for you', 'Never let go ❤️'];
+
+      const startSpin = () => {
+        spinning = true;
+        playChime(587.33, 0.1);
+        floatBubble(`💃 ${whispers[Math.floor(Math.random() * whispers.length)]}`);
+      };
+      const stopSpin = () => { spinning = false; };
+
+      canvas.addEventListener('mousedown', startSpin);
+      window.addEventListener('mouseup', stopSpin);
+      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startSpin(); }, { passive: false });
+      canvas.addEventListener('touchend', stopSpin);
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const cx = canvas.width / 2, cy = canvas.height / 2;
+
+        // Warm spotlight
+        const spot = ctx.createRadialGradient(cx, cy, 10, cx, cy, 180);
+        spot.addColorStop(0, 'rgba(255, 200, 175, 0.25)');
+        spot.addColorStop(1, 'rgba(255, 82, 119, 0)');
+        ctx.fillStyle = spot; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // String lights at top
+        for (let i = 1; i <= 9; i++) {
+          const lx = (canvas.width / 10) * i;
+          const ly = 18 + Math.sin((i / 10) * Math.PI) * 16;
+          ctx.fillStyle = 'rgba(255, 224, 150, 0.85)';
+          ctx.beginPath(); ctx.arc(lx, ly, 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        speed += ((spinning ? 0.085 : 0.018) - speed) * 0.08;
+        angle += speed;
+
+        const r = spinning ? 32 : 42;
+        const x1 = cx + Math.cos(angle) * r, y1 = cy + Math.sin(angle) * (r * 0.6);
+        const x2 = cx + Math.cos(angle + Math.PI) * r, y2 = cy + Math.sin(angle + Math.PI) * (r * 0.6);
+
+        // Stardust trail
+        stardust.push({ x: x1, y: y1, a: 1, c: '#ff5c80' }, { x: x2, y: y2, a: 1, c: '#ffd4b8' });
+        stardust.forEach(p => {
+          ctx.fillStyle = p.c; ctx.globalAlpha = p.a * 0.65;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+          p.a -= 0.025;
+        });
+        ctx.globalAlpha = 1;
+        stardust = stardust.filter(p => p.a > 0);
+
+        // Two intertwined heart orbs
+        [{ x: x1, y: y1, c: '#ff5277' }, { x: x2, y: y2, c: '#ffd4b8' }].forEach(o => {
+          ctx.shadowColor = o.c; ctx.shadowBlur = 22;
+          ctx.fillStyle = o.c;
+          ctx.beginPath(); ctx.arc(o.x, o.y, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+
+        raf = requestAnimationFrame(draw);
+      }
+      draw();
+      sceneCleanup = () => cancelAnimationFrame(raf);
+    }
+
+    /* --- 7. SUNSET PICNIC --- */
+    function renderPicnicDate(container) {
+      container.innerHTML = `
+        <div class="flex flex-col items-center gap-4 w-full max-w-xl">
+          <div class="relative w-full max-w-[420px] aspect-[4/3] rounded-[34px] picnic-blanket p-6 flex flex-col items-center justify-between">
+            <div class="w-full flex justify-between items-center px-2">
+              <button onclick="picnicItem('🍹', 'Sipping sparkling pink lemonade under the sunset!')" class="text-4xl hover:scale-125 transition-transform">🍹</button>
+              <button onclick="picnicItem('📻', 'Vintage radio playing our favorite slow love song... 🎶')" class="text-4xl hover:scale-125 transition-transform">📻</button>
+              <button onclick="picnicItem('🌹', 'Picked a blooming red rose just for you!')" class="text-4xl hover:scale-125 transition-transform">🌹</button>
+            </div>
+            <button onclick="picnicItem('🍓', 'Fed you a sweet chocolate-dipped strawberry! ❤️')" class="liquid-glass px-7 py-3.5 rounded-full flex items-center gap-4 hover:scale-105 transition-transform">
+              <span class="text-4xl">🍓</span><span class="text-4xl">🍫</span><span class="text-4xl">🍓</span>
+            </button>
+            <div id="picnic-msg" class="text-xs sm:text-sm font-romantic italic text-rose-50 bg-black/40 px-4 py-1.5 rounded-full">
+              Tap any picnic treat to share a moment ✨
+            </div>
+          </div>
+
+          <!-- Interactive Feed Each Other Picnic Basket Tray -->
+          ${renderSharedTrayHTML('picnic')}
+        </div>
+      `;
+    }
+    window.picnicItem = (emoji, msg) => {
+      playChime(740, 0.12);
+      document.getElementById('picnic-msg').textContent = `${emoji} ${msg}`;
+      floatBubble(`${emoji} ${msg}`);
+    };
+
+    /* --- 8. HEART FIREWORKS NIGHT --- */
+    function renderFireworksDate(container) {
+      container.innerHTML = `
+        <div class="flex flex-col items-center gap-3 w-full max-w-3xl">
+          <div class="relative w-full h-[320px] sm:h-[380px] liquid-glass overflow-hidden">
+            <canvas id="fw-canvas" class="w-full h-full cursor-pointer block"></canvas>
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 liquid-pill px-4 py-1 text-xs text-rose-100 pointer-events-none">
+              Tap anywhere in the sky to launch Heart Fireworks 🎆
+            </div>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById('fw-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
+      let particles = [], raf;
+
+      function launchHeartFirework(x, y) {
+        playFireworkPop();
+        const colors = ['#ff5277', '#ffd4b8', '#fff0f5', '#ff85a1'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        // Heart-shaped parametric burst
+        for (let i = 0; i < 36; i++) {
+          const t = (i / 36) * Math.PI * 2;
+          const vx = (16 * Math.pow(Math.sin(t), 3)) * 0.18;
+          const vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.18;
+          particles.push({ x, y, vx, vy, a: 1, c: color, r: 2.5 });
+        }
+      }
+
+      canvas.addEventListener('click', (e) => {
+        const r = canvas.getBoundingClientRect();
+        launchHeartFirework(e.clientX - r.left, e.clientY - r.top);
+      });
+
+      // Auto-launch one welcome heart firework
+      setTimeout(() => launchHeartFirework(canvas.width / 2, canvas.height * 0.4), 300);
+
+      function draw() {
+        ctx.fillStyle = 'rgba(22, 2, 6, 0.22)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.a -= 0.015;
+          ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, p.a);
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        particles = particles.filter(p => p.a > 0);
+        raf = requestAnimationFrame(draw);
+      }
+      draw();
+      sceneCleanup = () => cancelAnimationFrame(raf);
+    }
+
+    /* =========================================================================
+       6. TOGETHER DOCK: HOLD HANDS, AFFECTION, CONVERSATION DECK, POLAROID
+       ========================================================================= */
+    let holdTimer = null;
+
+    function triggerHeartbeatPulse(shouldBroadcast = true) {
+      playLubDub();
+      const ring = document.createElement('div');
+      ring.className = 'hb-ring';
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 1550);
+      if (shouldBroadcast) broadcastEvent('heartbeat');
+    }
+
+    window.startHoldHands = (e) => {
+      if (e) e.preventDefault();
+      document.getElementById('heartbeat-vignette').style.opacity = '1';
+      showToast('❤️', 'Our hearts are beating as one...');
+      triggerHeartbeatPulse(true);
+      clearInterval(holdTimer);
+      holdTimer = setInterval(() => triggerHeartbeatPulse(true), 1100);
+    };
+
+    window.stopHoldHands = () => {
+      clearInterval(holdTimer);
+      document.getElementById('heartbeat-vignette').style.opacity = '0';
+    };
+
+    window.toggleAffectionPopover = () => {
+      document.getElementById('feed-popover').classList.add('hidden');
+      document.getElementById('affection-popover').classList.toggle('hidden');
+    };
+
+    window.sendAffection = (emoji, msg) => {
+      playChime(659.25, 0.12);
+      spawnHeartBurst(window.innerWidth / 2, window.innerHeight - 100, 12);
+      floatBubble(`${emoji} ${msg}`);
+      broadcastEvent('affection', { emoji, msg });
+    };
+
+    window.sendWhisper = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('whisper-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      playChime(783.99, 0.12);
+      floatBubble(`💌 "${text}"`);
+      broadcastEvent('whisper', { text });
+    };
+
+    function floatBubble(text) {
+      const el = document.createElement('div');
+      el.className = 'floating-whisper fixed left-1/2 bottom-28 liquid-glass px-5 py-2 text-xs sm:text-sm font-medium text-white shadow-2xl max-w-[86vw] text-center';
+      el.textContent = text;
+      document.getElementById('floating-layer').appendChild(el);
+      setTimeout(() => el.remove(), 4400);
+    }
+
+    let toastT = null;
+    function showToast(icon, text) {
+      const b = document.getElementById('toast-banner');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = text;
+      b.style.opacity = '1';
+      clearTimeout(toastT);
+      toastT = setTimeout(() => { b.style.opacity = '0'; }, 2600);
+    }
+
+    /* --- MODALS --- */
+    window.closeModal = (id) => {
+      const m = document.getElementById(id);
+      m.classList.add('hidden'); m.classList.remove('flex');
+    };
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    window.openNamesModal = () => {
+      document.getElementById('input-name-1').value = state.name1;
+      document.getElementById('input-name-2').value = state.name2;
+      openModal('names-modal');
+    };
+    window.saveCoupleNames = () => {
+      state.name1 = document.getElementById('input-name-1').value.trim() || 'Me';
+      state.name2 = document.getElementById('input-name-2').value.trim() || 'My Love';
+      document.getElementById('couple-names-display').textContent = `${state.name1} & ${state.name2}`;
+      closeModal('names-modal');
+      broadcastEvent('names');
+      showToast('❤️', `Welcome, ${state.name1} & ${state.name2}!`);
+    };
+
+    window.openSyncModal = () => openModal('sync-modal');
+    window.openSoundModal = () => openModal('sound-modal');
+
+    /* --- CONVERSATION DECK --- */
+    window.openCardsModal = () => {
+      renderCardCategories();
+      updateCardUI();
+      openModal('cards-modal');
+    };
+    function renderCardCategories() {
+      document.getElementById('card-categories').innerHTML = Object.keys(CONVERSATION_DECK).map(cat => `
+        <button onclick="selectCardCat('${cat}')" class="liquid-pill px-3 py-1 text-[11px] ${state.cardCategory === cat ? 'active' : ''}">${cat}</button>
+      `).join('');
+    }
+    window.selectCardCat = (cat) => {
+      state.cardCategory = cat; state.cardIdx = 0; state.cardFlipped = true;
+      renderCardCategories(); updateCardUI();
+      document.getElementById('card-inner').classList.add('flipped');
+    };
+    function updateCardUI() {
+      const list = CONVERSATION_DECK[state.cardCategory];
+      document.getElementById('card-cat-badge').textContent = state.cardCategory;
+      document.getElementById('card-prompt-text').textContent = list[state.cardIdx];
+      document.getElementById('card-counter').textContent = `${state.cardIdx + 1} / ${list.length}`;
+    }
+    window.flipCard = () => {
+      state.cardFlipped = !state.cardFlipped;
+      document.getElementById('card-inner').classList.toggle('flipped', state.cardFlipped);
+      playChime(587.33, 0.1);
+    };
+    window.nextCard = () => {
+      const list = CONVERSATION_DECK[state.cardCategory];
+      state.cardIdx = (state.cardIdx + 1) % list.length;
+      state.cardFlipped = true;
+      updateCardUI();
+      document.getElementById('card-inner').classList.add('flipped');
+      playChime(659.25, 0.1);
+    };
+
+    /* --- POLAROID KEEPSAKE GENERATOR --- */
+    window.openPolaroidModal = () => {
+      playChime(1200, 0.08, 0.12);
+      openModal('polaroid-modal');
+      window.renderPolaroidPreview();
+    };
+    window.renderPolaroidPreview = () => {
+      const c = document.getElementById('polaroid-canvas');
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff8f9';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Inner photo area
+      const g = ctx.createLinearGradient(16, 16, 304, 290);
+      g.addColorStop(0, '#3c0612'); g.addColorStop(0.55, '#8f1230'); g.addColorStop(1, '#24030b');
+      ctx.fillStyle = g;
+      ctx.fillRect(16, 16, 288, 274);
+
+      // Decorative hearts
+      ctx.fillStyle = 'rgba(255, 160, 185, 0.25)';
+      ctx.font = '26px serif';
+      ctx.fillText('❤️', 36, 62); ctx.fillText('✨', 256, 70); ctx.fillText('🌹', 254, 266);
+
+      // Center Date Info
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 24px "Playfair Display", serif';
+      ctx.fillText(DATE_META[state.date].title, 160, 140);
+      ctx.fillStyle = '#ffd4b8';
+      ctx.font = '14px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(LOCATION_NAMES[state.location], 160, 172);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'italic 16px "Playfair Display", serif';
+      ctx.fillText(`${state.name1} & ${state.name2}`, 160, 218);
+
+      // Bottom Polaroid caption & date
+      ctx.fillStyle = '#4a0b1a';
+      ctx.font = 'italic 15px "Playfair Display", serif';
+      ctx.fillText(document.getElementById('polaroid-caption').value || 'Forever ours ❤️', 160, 334);
+      ctx.fillStyle = '#9e5a6a';
+      ctx.font = '11px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }), 160, 362);
+    };
+
+    window.downloadPolaroid = () => {
+      const link = document.createElement('a');
+      link.download = `our-digital-date-${state.date}.png`;
+      link.href = document.getElementById('polaroid-canvas').toDataURL('image/png');
+      link.click();
+      showToast('📸', 'Polaroid keepsake saved!');
+    };
+
+    /* =========================================================================
+       7. FULLSCREEN ANIMATED LOCATION + FLOATING HEARTS CANVAS (60FPS)
+       ========================================================================= */
+    let locParticles = [], hearts = [], bursts = [];
+    let pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+    function spawnHeartBurst(x, y, count = 8) {
+      for (let i = 0; i < count; i++) {
+        bursts.push({ x, y, vx: (Math.random() - 0.5) * 4.6, vy: -Math.random() * 3.8 - 1.2, s: 7 + Math.random() * 8, a: 1 });
+      }
+    }
+
+    function drawHeart(ctx, x, y, s, color) {
+      ctx.save(); ctx.translate(x, y); ctx.fillStyle = color;
+      ctx.beginPath();
+      const k = s * 0.5;
+      ctx.moveTo(0, k * 0.4);
+      ctx.bezierCurveTo(-k, -k * 0.4, -k * 1.1, k * 0.9, 0, k * 1.5);
+      ctx.bezierCurveTo(k * 1.1, k * 0.9, k, -k * 0.4, 0, k * 0.4);
+      ctx.fill(); ctx.restore();
+    }
+
+    function resetLocationParticles() {
+      const w = window.innerWidth, h = window.innerHeight;
+      const count = state.location === 'rain' ? 95 : 42;
+      locParticles = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: state.location === 'kyoto' ? 0.6 + Math.random() * 0.7 : (Math.random() - 0.5) * 0.4,
+        vy: state.location === 'rain' ? 7 + Math.random() * 6 : (state.location === 'cabin' || state.location === 'rooftop' ? -(0.5 + Math.random() * 0.8) : 0.35 + Math.random() * 0.6),
+        s: 2 + Math.random() * 5,
+        a: 0.15 + Math.random() * 0.5,
+        p: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function initAmbientCanvas() {
+      const canvas = document.getElementById('ambient-canvas');
+      const ctx = canvas.getContext('2d');
+      const glow = document.getElementById('cursor-glow');
+
+      const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+      resize(); window.addEventListener('resize', resize);
+
+      hearts = Array.from({ length: 24 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vy: -(0.25 + Math.random() * 0.45),
+        s: 8 + Math.random() * 12,
+        a: 0.1 + Math.random() * 0.26
+      }));
+      resetLocationParticles();
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX; pointer.y = e.clientY;
+        glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; glow.style.opacity = '1';
+      });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; }
+      }, { passive: true });
+
+      function drawScenery(w, h, t) {
+        // Base velvety crimson gradient per location
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        if (state.location === 'santorini') { g.addColorStop(0, '#3a0614'); g.addColorStop(0.55, '#9e1938'); g.addColorStop(1, '#22030a'); }
+        else if (state.location === 'mountain' || state.location === 'rooftop') { g.addColorStop(0, '#100207'); g.addColorStop(0.55, '#340715'); g.addColorStop(1, '#180208'); }
+        else if (state.location === 'cabin') { g.addColorStop(0, '#1e0408'); g.addColorStop(0.6, '#5c0e1d'); g.addColorStop(1, '#260409'); }
+        else { g.addColorStop(0, '#1c030a'); g.addColorStop(0.52, '#540b1e'); g.addColorStop(1, '#160206'); }
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+        // Location-specific custom scenery
+        if (state.location === 'paris') {
+          // Eiffel Tower silhouette on right
+          ctx.save(); ctx.translate(w - 130, h - 250); ctx.fillStyle = 'rgba(255, 195, 170, 0.16)';
+          ctx.beginPath(); ctx.moveTo(50, 0); ctx.lineTo(56, 90); ctx.lineTo(95, 250); ctx.lineTo(72, 250); ctx.quadraticCurveTo(50, 195, 28, 250); ctx.lineTo(5, 250); ctx.lineTo(44, 90); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        } else if (state.location === 'santorini') {
+          // Glowing sunset sun + domes
+          const sun = ctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.42, 130);
+          sun.addColorStop(0, 'rgba(255, 215, 155, 0.55)'); sun.addColorStop(1, 'rgba(255, 82, 119, 0)');
+          ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(w * 0.5, h * 0.42, 130, 0, Math.PI * 2); ctx.fill();
+        } else if (state.location === 'ocean') {
+          // Moon & rippling water reflection
+          ctx.fillStyle = 'rgba(255, 232, 200, 0.45)';
+          ctx.beginPath(); ctx.arc(w * 0.5, h * 0.22, 34, 0, Math.PI * 2); ctx.fill();
+          for (let i = 0; i < 8; i++) {
+            ctx.fillStyle = `rgba(255, 210, 190, ${0.14 - i * 0.012})`;
+            ctx.fillRect(w * 0.5 - (35 + i * 10) + Math.sin(t * 2 + i) * 8, h * 0.68 + i * 14, 70 + i * 20, 3);
+          }
+        } else if (state.location === 'cabin') {
+          // Pulsing hearth glow at bottom
+          const pulse = 0.24 + Math.sin(t * 3) * 0.05;
+          const hearth = ctx.createRadialGradient(w * 0.5, h, 20, w * 0.5, h, h * 0.6);
+          hearth.addColorStop(0, `rgba(255, 145, 70, ${pulse})`); hearth.addColorStop(1, 'transparent');
+          ctx.fillStyle = hearth; ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      function loop() {
+        const w = canvas.width, h = canvas.height, t = Date.now() * 0.002;
+        drawScenery(w, h, t);
+
+        // Location particles
+        locParticles.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+          if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
+          if (state.location === 'rain') {
+            ctx.strokeStyle = `rgba(255, 205, 220, ${p.a * 0.65})`; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 1.5, p.y + 15); ctx.stroke();
+          } else if (state.location === 'kyoto') {
+            ctx.fillStyle = `rgba(255, 185, 205, ${p.a})`;
+            ctx.beginPath(); ctx.ellipse(p.x, p.y, p.s, p.s * 0.55, t + p.p, 0, Math.PI * 2); ctx.fill();
+          } else if (state.location === 'mountain') {
+            ctx.fillStyle = `rgba(255, 235, 245, ${p.a * (0.4 + 0.6 * Math.sin(t * 2 + p.p))})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 0.45, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.fillStyle = `rgba(255, 190, 155, ${p.a * 0.35})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 2.5, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+
+        // Floating luminous hearts (subtly reactive to pointer)
+        hearts.forEach(ht => {
+          ht.y += ht.vy;
+          ht.x += Math.sin(t + ht.y * 0.01) * 0.3 + (pointer.x - w / 2) * 0.0003;
+          if (ht.y < -30) { ht.y = h + 25; ht.x = Math.random() * w; }
+          drawHeart(ctx, ht.x, ht.y, ht.s, `rgba(255, 110, 145, ${ht.a})`);
+        });
+
+        // Click bursts
+        bursts.forEach(b => {
+          b.x += b.vx; b.y += b.vy; b.a -= 0.024;
+          drawHeart(ctx, b.x, b.y, b.s, `rgba(255, 92, 128, ${Math.max(0, b.a)})`);
+        });
+        bursts = bursts.filter(b => b.a > 0);
+
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    /* =========================================================================
+       8. BOOTSTRAP
+       ========================================================================= */
+    window.addEventListener('load', () => {
+      initAmbientCanvas();
+      initFirebaseIfAvailable();
+      window.switchDate('coffee', false);
+    });
+  </script>
+</body>
+</html>
